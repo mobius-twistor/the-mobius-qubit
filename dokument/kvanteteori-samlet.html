@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Samlet arbeidsutkast: Konseptuelt rammeverk for twistor-basert kvantefeilretting</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  body { font-family: "Liberation Serif", "DejaVu Serif", serif; color: #1c1917; font-size: 10.6pt; line-height: 1.38; margin: 0; }
+  h1 { font-family: "Liberation Sans", sans-serif; font-size: 18pt; line-height: 1.2; margin: 0 0 8px; color: #0f172a; }
+  h2.part { font-family: "Liberation Sans", sans-serif; font-size: 14pt; color: #0f172a; background: #f1f5f9; border-left: 4px solid #1e3a5f; padding: 6px 10px; margin: 18px 0 10px; page-break-before: always; page-break-after: avoid; }
+  h2.part.first { page-break-before: auto; margin-top: 14px; }
+  h3 { font-family: "Liberation Sans", sans-serif; font-size: 11.8pt; color: #1e3a5f; margin: 13px 0 5px; border-bottom: 1px solid #d6d3d1; padding-bottom: 2px; page-break-after: avoid; }
+  p { margin: 0 0 6px; }
+  ul, ol { margin: 2px 0 8px; padding-left: 20px; }
+  li { margin: 0 0 3px; }
+  .kicker { font-family: "Liberation Sans", sans-serif; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; color: #57534e; margin: 0 0 4px; }
+  .meta { font-size: 9.5pt; color: #44403c; }
+  .toc { background: #fafaf9; border: 1px solid #e7e5e4; padding: 10px 14px; margin: 10px 0 14px; }
+  .toc-title { font-family: "Liberation Sans", sans-serif; font-size: 10.5pt; font-weight: 700; color: #1e3a5f; margin: 0 0 6px; }
+  .toc ol { margin: 0; padding-left: 18px; }
+  .toc li { margin: 0 0 3px; font-size: 10pt; }
+  .eq { text-align: center; margin: 7px 0 8px; font-size: 11.2pt; page-break-inside: avoid; }
+  .std { display: inline-block; font-family: "Liberation Sans", sans-serif; font-size: 7.8pt; font-weight: 700; letter-spacing: .04em; color: #14532d; background: #dcfce7; border-radius: 3px; padding: 1px 5px; margin-right: 4px; vertical-align: 1px; }
+  .hyp { display: inline-block; font-family: "Liberation Sans", sans-serif; font-size: 7.8pt; font-weight: 700; letter-spacing: .04em; color: #9a3412; background: #ffedd5; border-radius: 3px; padding: 1px 5px; margin-right: 4px; vertical-align: 1px; }
+  .def { display: inline-block; font-family: "Liberation Sans", sans-serif; font-size: 7.8pt; font-weight: 700; letter-spacing: .04em; color: #1e3a5f; background: #e0e7ff; border-radius: 3px; padding: 1px 5px; margin-right: 4px; vertical-align: 1px; }
+  .gap { display: inline-block; font-family: "Liberation Sans", sans-serif; font-size: 7.8pt; font-weight: 700; letter-spacing: .04em; color: #854d0e; background: #fef9c3; border-radius: 3px; padding: 1px 5px; margin-right: 4px; vertical-align: 1px; }
+  .box-h { background: #fff7ed; border-left: 3px solid #c2410c; padding: 6px 9px; margin: 6px 0 8px; page-break-inside: avoid; }
+  .box-d { background: #eef2ff; border-left: 3px solid #3730a3; padding: 6px 9px; margin: 6px 0 8px; page-break-inside: avoid; }
+  .box-g { background: #fefce8; border-left: 3px solid #ca8a04; padding: 5px 9px; margin: 5px 0 7px; font-size: 9.8pt; page-break-inside: avoid; }
+  .note { font-size: 9.6pt; color: #44403c; }
+  .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 2px; }
+  .frac > span { display: block; padding: 0 4px; }
+  .frac > span.num { border-bottom: 1px solid #1c1917; }
+  .mat { display: inline-grid; grid-template-columns: auto auto; gap: 0 10px; vertical-align: middle; border-left: 1.4px solid #1c1917; border-right: 1.4px solid #1c1917; padding: 1px 7px; margin: 0 3px; text-align: center; }
+  h3, h3 + p { page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 8px; font-size: 9.8pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #d6d3d1; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #f5f5f4; font-family: "Liberation Sans", sans-serif; font-size: 9.2pt; }
+  i { font-style: italic; }
+  .src { font-size: 9.4pt; color: #44403c; }
+  .fail { font-weight: 700; }
+  .refs { font-size: 9.3pt; line-height: 1.3; }
+  .refs li { margin-bottom: 4px; break-inside: avoid; }
+  a { color: #1e3a5f; text-decoration: none; }
+  p, li { orphans: 3; widows: 3; }
+</style>
+</head>
+<body>
+<p class="kicker">Samlet arbeidsutkast · Teoridokumenter fra 26. desember 2026 (sammenstilt 28. desember 2026)</p>
+<h1>Konseptuelt rammeverk for stabilisering av kvantetilstander og twistor-basert kvantefeilretting</h1>
+<p class="meta">Dette dokumentet samler alle arbeidsutkastene fra 26. desember 2026 i én fil for faglig evaluering: det åttedelte rammeverksutkastet, formelnotatet med Kleins oktaederfunksjon og markerte hull, notatet om avbildning fra qubit-koordinat til twistor, og notatet om rotasjon på en Möbius-stripe. Gjennom hele dokumentet skilles det mellom <span class="std">STANDARD</span> (etablert matematikk eller fysikk), <span class="def">DEFINISJON</span> (valg i dette rammeverket), <span class="hyp">HYPOTESE</span> (påstand som ikke er etablert) og <span class="gap">FORMEL MANGLER</span> (åpne hull).</p>
+
+<div class="toc">
+  <p class="toc-title">Innhold</p>
+  <ol>
+    <li><strong>Del I:</strong> Strukturert rammeverksutkast (åtte deler og åpne spørsmål)</li>
+    <li><strong>Del II:</strong> Formler for utkastet om twistor-basert kvantefeilretting (inkludert oktaederfunksjonen <i>E</i><sub>7</sub> og åpne hull)</li>
+    <li><strong>Del III:</strong> Avbildning fra qubit-koordinaten <i>z</i> = β/α til en twistor</li>
+    <li><strong>Del IV:</strong> Rotasjon på en Möbius-stripe og twistor-basert kvantefeilretting</li>
+  </ol>
+</div>
+
+<h2 class="part first">Del I. Strukturert rammeverksutkast</h2>
+<p class="meta"><strong>Status:</strong> Arbeidsutkast, 26. desember 2026. Konseptuell matematikk. Steder merket <span class="gap">FORMEL MANGLER</span> er hull som må fylles før rammeverket kan vurderes faglig.</p>
+<p class="meta"><strong>Merk:</strong> Dette er et utkast til brukerens eget rammeverk. Deler av det bygger på publisert matematikk (Riemann-sfæren, Kleins oktaederfunksjon, magic state distillation). Andre deler, særlig twistorrommet som bro, den toroidale lysbanestrukturen og mikroskopiske ormehull, er hypoteser som ikke er etablert i litteraturen.</p>
+<h3>1. Støyfulle magic states og koherente feil på Riemann-sfæren</h3>
+<p>En ren qubit-tilstand kan skrives opp til global fase som et punkt på Bloch-sfæren. Ved stereografisk projeksjon identifiseres Bloch-sfæren med Riemann-sfæren, den utvidede komplekse planen <i>Ĉ</i> = <i>C</i> ∪ {∞}.</p>
+<p>En ren tilstand |ψ⟩ = α |0⟩ + β |1⟩ svarer da til koordinaten</p>
+<p class="eq"><i>z</i> = <span class="frac"><span class="num">β</span><span>α</span></span> ∈ <i>Ĉ</i>.</p>
+<p>Magic states er ikke-stabilisatortilstander som trengs for universell, feiltolerant kvanteberegning. I praksis er de støyfulle. Støyen kan deles i:</p>
+<ul>
+<li><strong>Koherente feil:</strong> systematiske, unitære avvik, for eksempel en liten overrotasjon. På Riemann-sfæren flytter de punktet langs en glatt bane.</li>
+<li><strong>Inkoherente feil:</strong> stokastiske feil som gjør tilstanden blandet. En blandet tilstand ligger <em>inni</em> Bloch-kulen, ikke på overflaten, og kan derfor ikke beskrives med ett punkt på Riemann-sfæren alene.</li>
+</ul>
+<p>Rammeverket tar utgangspunkt i koherente feil, fordi de har en direkte geometrisk tolkning som spredning av punkter på Riemann-sfæren.</p>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> En modell for hvordan en koherent feil ε forskyver <i>z</i>, for eksempel <i>z</i> ↦ <i>z</i> + δ <i>z</i>(ε), og hvordan denne forskyvningen skal måles som avstand på sfæren.</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> En utvidelse til blandede tilstander, for eksempel ved å la tetthetsmatrisen svare til et punkt inne i kulen, eller ved anti-holomorfe funksjoner av <i>z̄</i>.</div>
+<h3>2. H- og F-tilstander som spredte punkter</h3>
+<p>På Riemann-sfæren ligger stabilisatortilstandene i de seks hjørnene av et innskrevet oktaeder:</p>
+<ul>
+<li><i>z</i> = 0 og <i>z</i> = ∞ (egentilstander til <i>Z</i>),</li>
+<li><i>z</i> = ± 1 (egentilstander til <i>X</i>),</li>
+<li><i>z</i> = ± i (egentilstander til <i>Y</i>).</li>
+</ul>
+<p><strong>H-tilstandene</strong> er magic states som ligger i midtpunktene på oktaederets kanter. <strong>F-tilstandene</strong> ligger i midtpunktene på oktaederets flater. F-tilstandene er de åtte røttene til</p>
+<p class="eq"><i>z</i><sup>8</sup> + 14<i>z</i><sup>4</sup> + 1 = 0.</p>
+<p>Når en magic state er støyfull, ligger den ikke nøyaktig i sitt ideelle punkt. Et ensemble av støyfulle H- eller F-tilstander blir derfor en sky av spredte punkter rundt de ideelle posisjonene.</p>
+<p>Magic state distillation tar flere støyfulle kopier og produserer færre, renere kopier. Geometrisk kan dette ses som en avbildning som trekker skyen inn mot det ideelle punktet, forutsatt at punktet er et stabilt fikspunkt for avbildningen.</p>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Eksplisitte koordinater for H-tilstandene på Riemann-sfæren, og en definisjon av spredningsmålet for skyen (for eksempel varians i den sfæriske avstanden).</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Hvordan distillation-avbildningen virker på en sky, ikke bare på ett punkt.</div>
+<h3>3. Kleins oktaederfunksjon som symmetriprojeksjon som folder spredningen</h3>
+<p>Kleins oktaederfunksjon er den meromorfe funksjonen</p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>z</i>) = <span class="frac"><span class="num">108  <i>z</i><sup>4</sup> (<i>z</i><sup>4</sup> - 1)<sup>4</sup></span><span>(<i>z</i><sup>8</sup> + 14<i>z</i><sup>4</sup> + 1)<sup>3</sup></span></span>.</p>
+<p>Den er invariant under oktaedergruppen, som er symmetrigruppen til oktaederet innskrevet i sfæren. To punkter <i>w</i> og <i>z</i> ligger i samme bane under de projiserte Clifford-rotasjonene av én qubit hvis og bare hvis</p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>w</i>) = <i>E</i><sub>7</sub>(<i>z</i>).</p>
+<p>Funksjonen kan derfor brukes som en <strong>symmetriprojeksjon</strong>: punkter som bare skiller seg ved en Clifford-symmetri, blir sendt til samme verdi. Ideen i rammeverket er at denne projeksjonen «folder» spredningen, slik at punkter som er spredt rundt symmetrisk ekvivalente posisjoner, samles.</p>
+<p>I publisert arbeid (Burton og Anwar, <em>Meromorphic Quantum Computing</em>, 2026) brukes <i>E</i><sub>7</sub> til å avgjøre om en distillation-avbildning <i>f</i> destillerer en tilstand opp til en Clifford-korreksjon, ved å se på løsningene av</p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>f</i>(<i>z</i>)) - <i>E</i><sub>7</sub>(<i>z</i>) = 0.</p>
+<p>For fem-qubit-koden gir dette løsninger ved stabilisatortilstandene, H-tilstandene og F-tilstandene, og F-tilstander kan destilleres koherent opp til en Clifford-korreksjon med undertrykking av koherent feil av orden <i>O</i>(ε<sup>2</sup>).</p>
+<p>Rammeverkets videre påstand er sterkere: at selve projeksjonen med <i>E</i><sub>7</sub> aktivt reduserer spredningen i et støyfullt ensemble. Dette er ikke vist.</p>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> En presis definisjon av «foldingen», for eksempel en avbildning av skyen under <i>E</i><sub>7</sub>, og et bevis eller moteksempel på at spredningen minker.</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Forholdet mellom oktaederfunksjonen og Kleins <i>j</i>-invariant. De er beslektede, men ikke identiske: <i>j</i> er den modulære invarianten for elliptiske kurver, mens <i>E</i><sub>7</sub> er oktaederinvarianten på Riemann-sfæren. Rammeverket må si hvilken som menes, eller hvordan de henger sammen.</div>
+<h3>4. Twistorrommet som bro</h3>
+<p>Twistorteori, innført av Roger Penrose, beskriver romtid ved hjelp av komplekse geometriske objekter. Et sentralt punkt er at lysstråler og retninger i romtid kan knyttes til punkter og linjer i projektivt twistorrom, og at Riemann-sfæren opptrer som rommet av retninger gjennom et punkt.</p>
+<p>Forslaget her er at twistorrommet kan fungere som en <strong>bro</strong> mellom:</p>
+<ul>
+<li>den projektive geometrien til qubit-tilstander på Riemann-sfæren, og</li>
+<li>en geometrisk beskrivelse av hvordan informasjon og lys forplanter seg.</li>
+</ul>
+<p>Det finnes publisert teoretisk arbeid som legger kvantefeilrettende koder inn i twistorrommet, blant annet Guevara og Hu, <em>Celestial Quantum Error Correction I</em> (2023). Der blir symmetrier i et ikke-kommutativt Klein-rom til Clifford-gruppen, og konstruksjonen legges inn i insidensrelasjonen i twistorrommet. Dette arbeidet handler om holografi og kvantegravitasjon, ikke om magic state distillation.</p>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> En eksplisitt avbildning fra qubit-koordinaten <i>z</i> på Riemann-sfæren til en twistor <i>Z</i>^α = (ω^A, π_{A'}).</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Insidensrelasjonen ω^A = i <i>x</i><sup><i>AA</i>′</sup> π_{A'}, og en forklaring på hvilken fysisk størrelse <i>x</i> skal være når objektet er en qubit og ikke et romtidspunkt.</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Hvordan oktaedersymmetrien i avsnitt 3 skal virke inne i twistorrommet.</div>
+<h3>5. Toroidal donut-struktur for lysbaner</h3>
+<p>Rammeverket foreslår at lysbaner, eller banene til lyslignende informasjon, organiseres i en toroidal struktur, en «donut». En torus kan beskrives som et produkt av to sirkler, og har to uavhengige omløp.</p>
+<p>En mulig motivasjon er at den himmelske sfæren i twistor- og celestial-beskrivelser er en Riemann-sfære, og at periodiske eller lukkede lysbaner naturlig kan få en toroidal topologi. Dette er foreløpig en geometrisk analogi, ikke en utledning.</p>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Parametrisering av torusen, for eksempel (θ, φ) ∈ <i>S</i><sup>1</sup> × <i>S</i><sup>1</sup>, og hvilken fysisk størrelse hvert omløp representerer.</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Hvordan et punkt på Riemann-sfæren, eller en twistor, avbildes inn på torusen.</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Hvilken rolle oktaedersymmetrien spiller på torusen, hvis noen.</div>
+<h3>6. Mikroskopiske ormehull mellom sammenfiltrede partikler holdt åpne av twistor-geometri</h3>
+<p>Rammeverket foreslår at sammenfiltrede partikler er forbundet av mikroskopiske ormehull, og at twistor-geometrien holder disse åpne.</p>
+<p>Dette ligger nær den spekulative ideen ER = EPR, som knytter Einstein–Rosen-broer til kvantesammenfiltring. ER = EPR er en hypotese i teoretisk fysikk, ikke et etablert resultat, og den sier ikke at ormehull holdes åpne av twistor-geometri. Koblingen til twistorer er rammeverkets egen.</p>
+<p>For at forslaget skal være mer enn en analogi, må det si:</p>
+<ul>
+<li>hva som menes med et mikroskopisk ormehull mellom to qubits,</li>
+<li>hvilken størrelse som måler om ormehullet er «åpent»,</li>
+<li>hvordan twistor-geometrien påvirker denne størrelsen,</li>
+<li>og om sammenfiltring gjennom et slikt ormehull gir andre forutsigelser enn vanlig kvantemekanikk.</li>
+</ul>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> En definisjon av ormehullets «åpenhet», for eksempel en geometrisk størrelse eller en korrelasjonsstørrelse.</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> En ligning som knytter denne åpenheten til en twistor-invariant.</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Sammenhengen mellom ormehullet og den toroidale strukturen i avsnitt 5.</div>
+<h3>7. Krav om testbar avvikende signatur fra standard kvantemekanikk</h3>
+<p>Et rammeverk som bare omformulerer kjent kvantemekanikk i nytt geometrisk språk, kan være nyttig, men det er ikke en ny fysisk teori. For å være en ny teori må rammeverket forutsi minst én <strong>målbar signatur</strong> som avviker fra standard kvantemekanikk.</p>
+<p>Kravet kan formuleres slik:</p>
+<ol>
+<li>Signaturen må være en konkret observerbar størrelse, for eksempel en feilrate, en korrelasjon eller en fase.</li>
+<li>Den må ha en tallverdi eller en skalering som standard kvantemekanikk ikke gir.</li>
+<li>Avviket må være stort nok til å kunne skilles fra eksperimentell støy.</li>
+<li>Det må finnes en protokoll som kan utføres på eksisterende eller nær fremtidig maskinvare, for eksempel en distillation av H- eller F-tilstander der koherent feil måles.</li>
+</ol>
+<p>Mulige kandidater å undersøke, uten at noen av dem er utledet ennå:</p>
+<ul>
+<li>om projeksjonen med oktaederfunksjonen gir en annen undertrykking av koherent feil enn vanlig magic state distillation,</li>
+<li>om korrelasjoner mellom sammenfiltrede qubits avviker fra Bells eller Tsirelsons grenser,</li>
+<li>om en geometrisk fase knyttet til den toroidale strukturen kan måles interferometrisk.</li>
+</ul>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Den konkrete signaturen, med forventet verdi i standard kvantemekanikk og forventet verdi i rammeverket.</div>
+<div class="box-g"><span class="gap">FORMEL MANGLER</span> Et estimat av nødvendig presisjon og antall målinger.</div>
+<h3>8. Åpne spørsmål</h3>
+<ol>
+<li>Er oktaederfunksjonen en aktiv mekanisme som reduserer spredning, eller bare et verktøy for å kjenne igjen Clifford-ekvivalens?</li>
+<li>Hvordan skal blandede tilstander og inkoherent støy beskrives, når Riemann-sfæren bare dekker rene tilstander?</li>
+<li>Hva er den presise matematiske broen fra qubit-koordinaten <i>z</i> til en twistor?</li>
+<li>Er den toroidale strukturen en ny fysisk påstand, eller en omformulering av kjent geometri for lysstråler?</li>
+<li>Hva holder et mikroskopisk ormehull «åpent», og hvordan kan det måles?</li>
+<li>Hvilken observerbar signatur skiller rammeverket fra standard kvantemekanikk?</li>
+<li>Hvordan forholder Kleins <i>j</i>-invariant seg til oktaederfunksjonen i dette rammeverket?</li>
+<li>Kan rammeverket formuleres slik at det reduseres til kjent magic state distillation når twistor- og ormehullsdelene fjernes? Hvis ja, er det et tegn på at de nye delene må bære den testbare forskjellen.</li>
+</ol>
+<h3>Kilder som berører deler av rammeverket</h3>
+<ul>
+<li>Simon Burton og Hussain Anwar, <em>Meromorphic Quantum Computing</em>, arXiv:2605.06251 (2026). Riemann-sfæren, Kleins oktaederfunksjon og koherent magic state distillation.</li>
+<li>Alfredo Guevara og Yangrui Hu, <em>Celestial Quantum Error Correction I: Qubits from Noncommutative Klein Space</em>, arXiv:2312.16298 (2023). Kvantefeilretting lagt inn i twistorrommet.</li>
+<li>Alfredo Guevara og Yangrui Hu, <em>Celestial Quantum Error Correction II: From Qudits to Celestial CFT</em>, arXiv:2412.19653 (2024).</li>
+<li>Jonathan Conrad, <em>Geometric aspects of fault tolerance</em>, arXiv:2610.35513 (2026). GKP-koder og magic states knyttet til oktaederkurven.</li>
+<li>Felix Klein, <em>Lectures on the Icosahedron and the Solution of Equations of the Fifth Degree</em> (1884/1888).</li>
+</ul>
+
+<h2 class="part">Del II. Formler for utkastet om twistor-basert kvantefeilretting</h2>
+
+
+
+<p class="meta">Konseptuell matematikk på norsk. Formler merket <span class="std">STANDARD</span> er etablerte uttrykk fra litteraturen om kvanteinformasjon, stabilisatorkoder og twistorteori. Formler merket <span class="hyp">HYPOTESE</span> er broer i dette rammeverket som ikke er etablert. De er skrevet som forslag til hva som må defineres, ikke som utledede resultater.</p>
+<h3>1. Bloch-sfæren, Riemann-sfæren, tilstandsvektor og renhet</h3>
+<p><span class="std">STANDARD</span> En generell qubit-tilstand er tetthetsoperatoren</p>
+<p class="eq">ρ = <span class="frac"><span class="num">1</span><span>2</span></span> ( <i>I</i> + <i>r⃗</i> · <i>σ⃗</i> ) ,    <i>r⃗</i> = (<i>r</i><sub>x</sub>, <i>r</i><sub>y</sub>, <i>r</i><sub>z</sub>) ,    |<i>r⃗</i>| ≤ 1 .</p>
+<p>Bloch-vektoren <i>r⃗</i> ligger på Bloch-sfæren når |<i>r⃗</i>| = 1 (ren tilstand) og inne i kulen når |<i>r⃗</i>| &lt; 1 (blandet tilstand).</p>
+<p><span class="std">STANDARD</span> En ren tilstand kan skrives</p>
+<p class="eq">|ψ⟩ = cos(<span class="frac"><span class="num">θ</span><span>2</span></span>) |0⟩ + <i>e</i><sup><i>i</i>φ</sup> sin(<span class="frac"><span class="num">θ</span><span>2</span></span>) |1⟩ .</p>
+<p><span class="std">STANDARD</span> Stereografisk projeksjon gir koordinaten på Riemann-sfæren <i>Ĉ</i> = <i>C</i> ∪ {∞}:</p>
+<p class="eq"><i>z</i> = <span class="frac"><span class="num">β</span><span>α</span></span> = <i>e</i><sup><i>i</i>φ</sup> tan(<span class="frac"><span class="num">θ</span><span>2</span></span>) ,    |ψ⟩ = α|0⟩ + β|1⟩ .</p>
+<p><span class="std">STANDARD</span> Renheten er</p>
+<p class="eq">γ = Tr(ρ<sup>2</sup>) = <span class="frac"><span class="num">1</span><span>2</span></span> ( 1 + |<i>r⃗</i>|<sup>2</sup> ) .</p>
+<p>For en ren tilstand er γ = 1. For den maksimalt blandede tilstanden ρ = <i>I</i>/2 er γ = 1/2. Riemann-sfæren beskriver bare rene tilstander, altså overflaten |<i>r⃗</i>| = 1.</p>
+<h3>2. Magic states H og F og deres tetthetsoperatorer</h3>
+<p><span class="std">STANDARD</span> H-tilstanden er +1-egentilstanden til Hadamard-porten <i>H</i> = (<i>X</i> + <i>Z</i>)/√2:</p>
+<p class="eq">|<i>H</i>⟩ = cos(<span class="frac"><span class="num">π</span><span>8</span></span>) |0⟩ + sin(<span class="frac"><span class="num">π</span><span>8</span></span>) |1⟩ ,</p>
+<p class="eq">ρ<sub><i>H</i></sub> = |<i>H</i>⟩⟨<i>H</i>| = <span class="frac"><span class="num">1</span><span>2</span></span> ( <i>I</i> + <span class="frac"><span class="num"><i>X</i> + <i>Z</i></span><span>√2</span></span> ) .</p>
+<p>På Bloch-sfæren ligger den midt på en kant av det innskrevne oktaederet, med <i>r⃗</i> = (1, 0, 1)/√2.</p>
+<p><span class="std">STANDARD</span> F-tilstanden er +1-egentilstanden til (<i>X</i> + <i>Y</i> + <i>Z</i>)/√3:</p>
+<p class="eq">ρ<sub><i>F</i></sub> = |<i>F</i>⟩⟨<i>F</i>| = <span class="frac"><span class="num">1</span><span>2</span></span> ( <i>I</i> + <span class="frac"><span class="num"><i>X</i> + <i>Y</i> + <i>Z</i></span><span>√3</span></span> ) .</p>
+<p>Den ligger midt på en flate av oktaederet, med <i>r⃗</i> = (1, 1, 1)/√3. De åtte F-retningene svarer til røttene av</p>
+<p class="eq"><i>z</i><sup>8</sup> + 14<i>z</i><sup>4</sup> + 1 = 0 .</p>
+<p class="note">T-tilstanden er en annen magic state enn H-tilstanden. Begge er ikke-stabilisator-ressurser, men de ligger ikke på samme sted: |T⟩ = cos(β)|0⟩ + <i>e</i><sup><i>i</i>π/4</sup> sin(β)|1⟩ med cos(2β) = 1/√3. H- og T-protokoller må derfor ikke blandes uten en Clifford-korreksjon.</p>
+<h3>3. Depolariserende støykanal med feilrate</h3>
+<p><span class="std">STANDARD</span> Den depolariserende kanalen på én qubit, med feilsannsynlighet <i>p</i>, er</p>
+<p class="eq">ℰ<sub>p</sub>(ρ) = (1 − <i>p</i>) ρ + <span class="frac"><span class="num"><i>p</i></span><span>3</span></span> ( <i>X</i>ρ<i>X</i> + <i>Y</i>ρ<i>Y</i> + <i>Z</i>ρ<i>Z</i> ) .</p>
+<p>Ekvivalent kan den skrives som en blanding med den maksimalt blandede tilstanden:</p>
+<p class="eq">ℰ<sub>p</sub>(ρ) = (1 − <span class="frac"><span class="num">4<i>p</i></span><span>3</span></span>) ρ + <span class="frac"><span class="num">4<i>p</i></span><span>3</span></span> · <span class="frac"><span class="num"><i>I</i></span><span>2</span></span> .</p>
+<p>Kanalen krymper Bloch-vektoren: <i>r⃗</i> ↦ (1 − 4<i>p</i>/3) <i>r⃗</i>. Den er inkoherent støy, så den flytter tilstanden inn i kulen og kan ikke beskrives med ett punkt på Riemann-sfæren.</p>
+<p><span class="std">STANDARD</span> En støyfull magic state skrives ofte som en blanding langs magic-aksen. For en H-tilstand med feilrate <i>p</i>:</p>
+<p class="eq">ρ = (1 − <i>p</i>) |<i>H</i>⟩⟨<i>H</i>| + <i>p</i> |<i>H</i><sub>⊥</sub>⟩⟨<i>H</i><sub>⊥</sub>| ,</p>
+<p>der |<i>H</i><sub>⊥</sub>⟩ er den ortogonale −1-egentilstanden til Hadamard. Etter Clifford-twirling kan en generell støy på en magic state bringes på denne formen.</p>
+<p><span class="std">STANDARD</span> En koherent feil er derimot en unitær overrotasjon, for eksempel</p>
+<p class="eq">|ψ⟩ ↦ <i>e</i><sup>−<i>i</i>ε<i>n̂</i>·<i>σ⃗</i>/2</sup> |ψ⟩ ,</p>
+<p>som flytter punktet langs overflaten av Riemann-sfæren.</p>
+<h3>4. Kleins <i>j</i>-funksjon og oktaederfunksjonen som symmetriprojeksjon</h3>
+<p><span class="std">STANDARD</span> Kleins modulære <i>j</i>-invariant for en elliptisk kurve med modulus τ i det øvre halvplanet er</p>
+<p class="eq"><i>j</i>(τ) = 1728 <span class="frac"><span class="num"><i>E</i><sub>4</sub>(τ)<sup>3</sup></span><span><i>E</i><sub>4</sub>(τ)<sup>3</sup> − <i>E</i><sub>6</sub>(τ)<sup>2</sup></span></span> = 1728 <span class="frac"><span class="num"><i>g</i><sub>2</sub><sup>3</sup></span><span><i>g</i><sub>2</sub><sup>3</sup> − 27 <i>g</i><sub>3</sub><sup>2</sup></span></span> .</p>
+<p><span class="std">STANDARD</span> Kleins oktaederfunksjon på Riemann-sfæren er</p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>z</i>) = <span class="frac"><span class="num">108 <i>z</i><sup>4</sup> (<i>z</i><sup>4</sup> − 1)<sup>4</sup></span><span>(<i>z</i><sup>8</sup> + 14<i>z</i><sup>4</sup> + 1)<sup>3</sup></span></span> .</p>
+<p><span class="std">STANDARD</span> To punkter <i>w</i> og <i>z</i> ligger i samme bane under de projiserte Clifford-rotasjonene av én qubit hvis og bare hvis <i>E</i><sub>7</sub>(<i>w</i>) = <i>E</i><sub>7</sub>(<i>z</i>). Dette er brukt i Burton og Anwar, <i>Meromorphic Quantum Computing</i> (2026), for å avgjøre om en distillation-avbildning <i>f</i> destillerer opp til en Clifford-korreksjon:</p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>f</i>(<i>z</i>)) − <i>E</i><sub>7</sub>(<i>z</i>) = 0 .</p>
+<p><span class="std">STANDARD</span> Gruppegjennomsnittet, eller twirling, over en endelig gruppe <i>G</i> av unitære operatorer er projeksjonen</p>
+<p class="eq">𝒫<sub><i>G</i></sub>(ρ) = <span class="frac"><span class="num">1</span><span>|<i>G</i>|</span></span> ∑<sub><i>g</i> ∈ <i>G</i></sub> <i>U</i><sub><i>g</i></sub> ρ <i>U</i><sub><i>g</i></sub><sup>†</sup> .</p>
+<p>Clifford-twirling er dette gjennomsnittet når <i>G</i> er Clifford-gruppen. Den fjerner koherenser mellom ulike Pauli-komponenter og gjør støyen til en blanding av Pauli-feil.</p>
+<div class="box-h"><span class="hyp">HYPOTESE</span> At <i>j</i>(τ) og <i>E</i><sub>7</sub>(<i>z</i>) er samme symmetriprojeksjon, er ikke etablert. <i>j</i> er invariant under den modulære gruppen SL(2, ℤ) på modulirommet av elliptiske kurver. <i>E</i><sub>7</sub> er invariant under oktaedergruppen på Riemann-sfæren. En bro mellom dem må defineres, for eksempel en avbildning τ ↦ <i>z</i>(τ), før de kan brukes om hverandre.</div>
+<p><span class="std">STANDARD</span> E7-symmetrien i kvanteinformasjon er etablert, men den gjelder den eksepsjonelle Lie-gruppen E<sub>7</sub>, ikke Kleins oktaederfunksjon <i>E</i><sub>7</sub>(<i>z</i>). Duff og Ferrara, <i>E7 and the tripartite entanglement of seven qubits</i> (2006, publisert i Phys. Rev. D 76, 025018, 2007), foreslår at en bestemt treparts-sammenfiltring av sju qubits, kodet i Fano-planet, beskrives av E<sub>7</sub>(C), og at målet for sammenfiltringen er Cartans kvartiske E<sub>7</sub>-invariant.</p>
+<p class="note">Den artikkelen sier ikke at E<sub>7</sub> virker på to-qubit-tilstandsrommet, og den nevner ikke Clifford-gruppen. Den formuleringen er derfor ikke ført opp som etablert her.</p>
+<div class="box-h"><span class="hyp">HYPOTESE</span> At en E7-projeksjon faktisk folder og reduserer spredningen i et støyfullt ensemble, er ikke vist og er ikke etablert. Det som er etablert for oktaederfunksjonen, er at <i>E</i><sub>7</sub>(<i>z</i>) kjenner igjen Clifford-ekvivalens på én qubit.</div>
+<h3>5. Twistor-koordinater og twistorligningen</h3>
+<p><span class="std">STANDARD</span> En twistor skrives med to Weyl-spinorer:</p>
+<p class="eq"><i>Z</i><sup>α</sup> = ( ω<sup><i>A</i></sup> , π<sub><i>A</i>′</sub> ) ,    α = 0, 1, 2, 3 .</p>
+<p><span class="std">STANDARD</span> Insidensrelasjonen mellom et romtidspunkt <i>x</i><sup><i>AA</i>′</sup> og en twistor er</p>
+<p class="eq">ω<sup><i>A</i></sup> = <i>i</i> <i>x</i><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub> .</p>
+<p><span class="std">STANDARD</span> Twistorligningen for et spinorfelt ω<sup><i>A</i></sup> er</p>
+<p class="eq">∇<sub><i>A</i>′(<i>A</i></sub> ω<sub><i>B</i>)</sub> = 0 .</p>
+<p>Løsningene i flat romtid er ω<sup><i>A</i></sup> = Ω<sup><i>A</i></sup> − <i>i</i> <i>x</i><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub>, der Ω<sup><i>A</i></sup> og π<sub><i>A</i>′</sub> er konstante spinorer. Retningene til en lysstråle gjennom et punkt svarer til en Riemann-sfære.</p>
+<div class="box-h"><span class="hyp">HYPOTESE</span> <strong>Hull 1.</strong> Det finnes ingen etablert identifikasjon av qubit-koordinaten <i>z</i> = β/α med en twistor <i>Z</i><sup>α</sup>. Denne identifikasjonen må defineres og begrunnes.</div>
+<div class="box-h"><span class="hyp">HYPOTESE</span> <strong>Hull 2.</strong> Avbildningen <i>z</i> ↦ <i>Z</i><sup>α</sup>(<i>z</i>) er et forslag som må defineres og begrunnes. Den er ikke etablert matematikk.</div>
+<div class="box-h"><span class="hyp">HYPOTESE</span> <strong>Hull 3.</strong> Hva romtidspunktet <i>x</i> betyr når objektet er en qubit, må forklares. Det er ikke gitt av twistorformalismen alene.</div>
+<div class="box-h"><span class="hyp">HYPOTESE</span> <strong>Skille.</strong> Guevara og Hu (2023) legger kvantefeilrettende koder inn i insidensrelasjonen i twistorrommet. Det arbeidet gjelder celestial holografi. Det gjelder ikke magic state distillation, og det gir ikke de tre hullene over.</div>
+<h3>6. Stabilisatorformalisme med Pauli-operatorer</h3>
+<p><span class="std">STANDARD</span> Pauli-operatorene på én qubit er</p>
+<p class="eq">
+<i>I</i> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>1</span></span> ,  
+<i>X</i> = <span class="mat"><span>0</span><span>1</span><span>1</span><span>0</span></span> ,  
+<i>Y</i> = <span class="mat"><span>0</span><span>−<i>i</i></span><span><i>i</i></span><span>0</span></span> ,  
+<i>Z</i> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>−1</span></span> .
+</p>
+<p>De oppfyller <i>X</i><sup>2</sup> = <i>Y</i><sup>2</sup> = <i>Z</i><sup>2</sup> = <i>I</i>, og <i>XY</i> = <i>iZ</i> og sykliske varianter. Pauli-gruppen på <i>n</i> qubits er</p>
+<p class="eq">𝒫<sub><i>n</i></sub> = { <i>i</i><sup><i>k</i></sup> <i>P</i><sub>1</sub> ⊗ ⋯ ⊗ <i>P</i><sub><i>n</i></sub> : <i>k</i> ∈ {0,1,2,3}, <i>P</i><sub><i>j</i></sub> ∈ {<i>I</i>, <i>X</i>, <i>Y</i>, <i>Z</i>} } .</p>
+<p><span class="std">STANDARD</span> En stabilisatorkode er gitt av en abelsk undergruppe 𝒮 ⊂ 𝒫<sub><i>n</i></sub> med −<i>I</i> ∉ 𝒮. Koderommet er</p>
+<p class="eq">𝒞 = { |ψ⟩ : <i>g</i>|ψ⟩ = |ψ⟩ for alle <i>g</i> ∈ 𝒮 } .</p>
+<p>Hvis 𝒮 har <i>n</i> − <i>k</i> uavhengige generatorer, koder 𝒞 inn <i>k</i> logiske qubits. Avstanden <i>d</i> er minste vekt av en ikke-triviell logisk operator. Koden skrives [[<i>n</i>, <i>k</i>, <i>d</i>]].</p>
+<p><span class="std">STANDARD</span> Syndromet til en feil <i>E</i> er fortegnene ved kommutasjon med generatorene <i>g</i><sub><i>i</i></sub>:</p>
+<p class="eq"><i>g</i><sub><i>i</i></sub> <i>E</i> = (−1)<sup><i>s</i><sub><i>i</i></sub></sup> <i>E</i> <i>g</i><sub><i>i</i></sub> ,    <i>s</i><sub><i>i</i></sub> ∈ {0, 1} .</p>
+<h3>7. Destillasjonskrets for H-tilstand</h3>
+<p><span class="std">STANDARD</span> Den klassiske protokollen for H-tilstander er Bravyi–Kitaevs 15-til-1-protokoll, basert på den punkterte Reed–Muller-koden [[15, 1, 3]]. Den tar 15 støyfulle kopier og gir én renere kopi når syndromet er trivielt.</p>
+<p>Kretsen, i standard form:</p>
+<ol>
+<li>Forbered 15 støyfulle H-tilstander.</li>
+<li>Bruk dekoderkretsen til [[15, 1, 3]]-koden. Koden har en transversal Hadamard, som er grunnen til at den destillerer H-tilstander.</li>
+<li>Mål de 14 stabilisatorene, eller ekvivalent de 14 hjelpe-qubitene etter dekoding.</li>
+<li>Behold den logiske utgangen bare hvis alle syndrombitene er 0. Ellers forkast og start på nytt.</li>
+</ol>
+<p><span class="std">STANDARD</span> Fem-qubit-koden [[5, 1, 3]] brukes i Bravyi–Kitaevs 5-til-1-protokoll, men den destillerer T-tilstander, ikke H-tilstander. Utgangsfeilen der er</p>
+<p class="eq"><i>p</i><sub>ut</sub> = <span class="frac"><span class="num"><i>t</i><sup>5</sup> + 5<i>t</i><sup>2</sup></span><span>1 + 5<i>t</i><sup>2</sup> + 5<i>t</i><sup>3</sup> + <i>t</i><sup>5</sup></span></span> ,    <i>t</i> = <span class="frac"><span class="num"><i>p</i></span><span>1 − <i>p</i></span></span> ,</p>
+<p>for <i>p</i> under terskelen <span class="frac"><span class="num">1</span><span>2</span></span>(1 − √(3/7)). For små <i>p</i> er dette omtrent 5<i>p</i><sup>2</sup>.</p>
+<p class="note">Det finnes også en 5-til-1-protokoll for logiske magic states i fargekoder, demonstrert eksperimentelt, men det er ikke den samme som fem-qubit-protokollen for T-tilstander. For H-tilstander på fysisk nivå er 15-til-1 den etablerte protokollen.</p>
+<h3>8. Feilrate før og etter destillasjon</h3>
+<p><span class="std">STANDARD</span> For 15-til-1-protokollen for H-tilstander, med inngangsfeil <i>p</i> i blandingen ρ = (1 − <i>p</i>)|<i>H</i>⟩⟨<i>H</i>| + <i>p</i>|<i>H</i><sub>⊥</sub>⟩⟨<i>H</i><sub>⊥</sub>|:</p>
+<p class="eq"><i>p</i><sub>ut</sub> = <span class="frac"><span class="num">1 − 15(1 − 2<i>p</i>)<sup>7</sup> + 15(1 − 2<i>p</i>)<sup>8</sup> − (1 − 2<i>p</i>)<sup>15</sup></span><span>2 ( 1 + 15(1 − 2<i>p</i>)<sup>8</sup> )</span></span> .</p>
+<p>Til ledende orden for små <i>p</i>:</p>
+<p class="eq"><i>p</i><sub>ut</sub> ≈ 35 <i>p</i><sup>3</sup> .</p>
+<p>Sannsynligheten for å akseptere en runde er, til ledende orden, 1 − 15<i>p</i>. Destillasjonen virker bare under en terskel: hvis <i>p</i> er for stor, blir <i>p</i><sub>ut</sub> ikke mindre enn <i>p</i>.</p>
+<table>
+<tr><th>Inngangsfeil <i>p</i></th><th>Tilnærming 35<i>p</i><sup>3</sup></th><th>Protokoll</th></tr>
+<tr><td>0,10</td><td>0,035</td><td>15-til-1, H-tilstand, ledende orden</td></tr>
+<tr><td>0,01</td><td>3,5 × 10<sup>−5</sup></td><td>15-til-1, H-tilstand, ledende orden</td></tr>
+<tr><td>0,001</td><td>3,5 × 10<sup>−8</sup></td><td>15-til-1, H-tilstand, ledende orden</td></tr>
+</table>
+<p class="note">Tallene i tabellen er 35<i>p</i><sup>3</sup>, ikke den eksakte brøken. For <i>p</i> = 0,10 er ledende orden bare en grov tilnærming. Den eksakte utgangsfeilen må regnes fra brøken over.</p>
+<div class="box-h"><span class="hyp">HYPOTESE</span> En destillasjonsrate som også avhenger av twistor-geometri, oktaederprojeksjonen eller mikroskopiske ormehull, er ikke etablert. Hvis rammeverket skal avvike fra standard kvantemekanikk, må det gi en annen <i>p</i><sub>ut</sub> enn 35<i>p</i><sup>3</sup> for 15-til-1, eller en annen observerbar signatur, og forskjellen må kunne måles.</div>
+<h3>Hva som fortsatt er åpent</h3>
+<ul>
+<li>En definert avbildning fra qubit-koordinaten <i>z</i> til en twistor.</li>
+<li>En definert sammenheng mellom Kleins <i>j</i>-invariant og oktaederfunksjonen <i>E</i><sub>7</sub>.</li>
+<li>Et bevis eller moteksempel på at oktaederprojeksjonen reduserer spredning utover vanlig Clifford-twirling og destillasjon.</li>
+<li>En testbar signatur der <i>p</i><sub>ut</sub> eller en korrelasjon avviker fra standardformlene over.</li>
+</ul>
+<p class="src"><strong>Kilder for standardformlene:</strong> Bravyi og Kitaev, magic state distillation (2005); Reichardt, <i>Improved magic states distillation for quantum universality</i>, quant-ph/0411036; Burton og Anwar, <i>Meromorphic Quantum Computing</i>, arXiv:2605.06251; Guevara og Hu, <i>Celestial Quantum Error Correction I</i>, arXiv:2312.16298; Penrose, twistorligningen og insidensrelasjonen.</p>
+
+
+<h2 class="part">Del III. Avbildning fra qubit-koordinaten <i>z</i> = β/α til en twistor</h2>
+
+
+
+<p class="meta">Merking: <span class="std">STANDARD</span> er etablert matematikk. <span class="def">DEFINISJON</span> er et valg i dette rammeverket. <span class="hyp">HYPOTESE</span> er en påstand som ikke er etablert. En definisjon kan være matematisk veldefinert uten at den er en etablert fysisk identifikasjon.</p>
+<h3>1. Qubit-tilstanden og koordinaten <i>z</i> = β/α</h3>
+<p><span class="std">STANDARD</span> En ren qubit-tilstand skrives</p>
+<p class="eq">|ψ⟩ = α|0⟩ + β|1⟩ ,    |α|<sup>2</sup> + |β|<sup>2</sup> = 1 .</p>
+<p>Global fase endrer ikke tilstanden. Derfor er rommet av rene qubit-tilstander det komplekse projektive rommet <i>CP</i><sup>1</sup>. Når α ≠ 0, er forholdet</p>
+<p class="eq"><i>z</i> = <span class="frac"><span class="num">β</span><span>α</span></span> ∈ <i>Ĉ</i> = <i>C</i> ∪ {∞}</p>
+<p>en koordinat på dette rommet. Tilstanden |1⟩ svarer til <i>z</i> = ∞. Paret (α, β) er en homogen koordinat: (α, β) og (λα, λβ) gir samme <i>z</i> når λ ≠ 0.</p>
+<h3>2. Bloch-sfæren, Riemann-sfæren og stereografisk projeksjon</h3>
+<p><span class="std">STANDARD</span> Bloch-vektoren til en ren tilstand er</p>
+<p class="eq"><i>r</i><sub>x</sub> = 2 Re(ᾱ β) ,   <i>r</i><sub>y</sub> = 2 Im(ᾱ β) ,   <i>r</i><sub>z</sub> = |α|<sup>2</sup> − |β|<sup>2</sup> .</p>
+<p>Den ligger på enhetssfæren. Stereografisk projeksjon fra sørpolen <i>r</i><sub>z</sub> = −1 ned på ekvatorplanet gir</p>
+<p class="eq"><span class="frac"><span class="num"><i>r</i><sub>x</sub> + <i>i</i> <i>r</i><sub>y</sub></span><span>1 + <i>r</i><sub>z</sub></span></span> = <span class="frac"><span class="num">β</span><span>α</span></span> = <i>z</i> .</p>
+<p>Kontroll med α = cos(θ/2) og β = <i>e</i><sup><i>i</i>φ</sup> sin(θ/2): da er <i>r</i><sub>x</sub> + <i>i</i> <i>r</i><sub>y</sub> = sin θ <i>e</i><sup><i>i</i>φ</sup> og 1 + <i>r</i><sub>z</sub> = 1 + cos θ, så kvotienten blir <i>e</i><sup><i>i</i>φ</sup> tan(θ/2) = β/α. Projeksjon fra nordpolen gir i stedet α/β = 1/<i>z</i>. Her brukes projeksjonen fra sørpolen.</p>
+<p>Dermed er Bloch-sfæren, <i>CP</i><sup>1</sup> og Riemann-sfæren <i>Ĉ</i> samme rom, bare skrevet med ulike koordinater.</p>
+<h3>3. Twistorrommet <i>CP</i><sup>3</sup></h3>
+<p><span class="std">STANDARD</span> En twistor er et par av Weyl-spinorer,</p>
+<p class="eq"><i>Z</i><sup>α</sup> = ( ω<sup><i>A</i></sup> , π<sub><i>A</i>′</sub> ) ,    α = 0, 1, 2, 3 .</p>
+<p>Prosjektivt twistorrom er <i>CP</i><sup>3</sup>: twistorer som skiller seg med en kompleks faktor ulik null, regnes som samme punkt. Insidensrelasjonen mellom et romtidspunkt <i>x</i><sup><i>AA</i>′</sup> og en twistor er</p>
+<p class="eq">ω<sup><i>A</i></sup> = <i>i</i> <i>x</i><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub> .</p>
+<p>For et fast romtidspunkt <i>x</i><sub>0</sub> er π<sub><i>A</i>′</sub> fritt, opp til skala, mens ω er bestemt av π. Mengden av projektive twistorer som er incidente med <i>x</i><sub>0</sub>, er derfor en projektiv linje, altså en kopi av <i>CP</i><sup>1</sup>. Denne linjen er Riemann-sfæren av lysretninger gjennom <i>x</i><sub>0</sub>.</p>
+<p>I det følgende skrives twistoren også som paret (<i>Z</i>, <i>W</i>), der <i>Z</i> står for ω<sup><i>A</i></sup> og <i>W</i> står for π<sub><i>A</i>′</sub>. Det er bare en navneendring.</p>
+<h3>4. Definisjon av avbildningen</h3>
+<div class="box-d"><span class="def">DEFINISJON</span> Velg et fast referansepunkt <i>x</i><sub>0</sub> i romtiden. La qubit-spinoren være π<sub><i>A</i>′</sub> = (α, β). Definer</div>
+<p class="eq">Φ<sub><i>x</i><sub>0</sub></sub>(α, β) = [ <i>i</i> <i>x</i><sub>0</sub><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub> ,   π<sub><i>A</i>′</sub> ] ∈ <i>CP</i><sup>3</sup> ,    π<sub><i>A</i>′</sub> = (α, β) .</p>
+<p>Hvis α ≠ 0, kan samme avbildning skrives med <i>z</i> = β/α:</p>
+<p class="eq">Φ<sub><i>x</i><sub>0</sub></sub>(<i>z</i>) = [ <i>i</i> <i>x</i><sub>0</sub><sup><i>AA</i>′</sup> (1, <i>z</i>) ,   (1, <i>z</i>) ] .</p>
+<p>Avbildningen er veldefinert på <i>CP</i><sup>1</sup>, fordi en felles skalering av α og β skalerer hele twistoren og gir samme punkt i <i>CP</i><sup>3</sup>. Den er injektiv: ulike forhold β/α gir ulike π opp til skala, og dermed ulike twistorer på linjen.</p>
+<div class="box-h"><span class="hyp">HYPOTESE</span> At denne avbildningen er den riktige fysiske identifikasjonen av en qubit med en twistor, er ikke etablert. Den er et forslag. Andre innleiringer av <i>CP</i><sup>1</sup> i <i>CP</i><sup>3</sup> finnes, og valget av <i>x</i><sub>0</sub> er ikke bestemt av qubit-tilstanden alene.</div>
+<h3>5. Twist-sektoren</h3>
+<div class="box-d"><span class="def">DEFINISJON</span> Twist-sektoren til referansepunktet <i>x</i><sub>0</sub> er insidenslinjen</div>
+<p class="eq">L(<i>x</i><sub>0</sub>) = { [<i>Z</i><sup>α</sup>] ∈ <i>CP</i><sup>3</sup>  |  ω<sup><i>A</i></sup> = <i>i</i> <i>x</i><sub>0</sub><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub> } .</p>
+<p><span class="std">STANDARD</span> Som projektiv linje er L(<i>x</i><sub>0</sub>) isomorf med <i>CP</i><sup>1</sup>, og dermed med Riemann-sfæren. Koordinaten på linjen kan tas som forholdet mellom de to komponentene av π<sub><i>A</i>′</sub>.</p>
+<p><span class="def">DEFINISJON</span> Bildet av Φ<sub><i>x</i><sub>0</sub></sub> er hele twist-sektoren L(<i>x</i><sub>0</sub>). Under denne definisjonen svarer qubit-koordinaten <i>z</i> til ett punkt i twist-sektoren, og stereografisk projeksjon identifiserer dette punktet med punktet <i>z</i> på Riemann-sfæren.</p>
+<div class="box-h"><span class="hyp">HYPOTESE</span> Ordet «twist-sektor» er ikke et etablert navn i kvanteinformasjon. Her betyr det insidenslinjen til ett romtidspunkt. Hva <i>x</i><sub>0</sub> betyr når objektet er en qubit og ikke et romtidspunkt, er ikke forklart av twistorformalismen. Inntil det er begrunnet, er <i>x</i><sub>0</sub> et valgt referansepunkt, ikke en observerbar egenskap ved qubiten.</div>
+<h3>6. Clifford-operasjoner i twistorbildet</h3>
+<p><span class="std">STANDARD</span> De énkubit-Clifford-portene virker på spinoren (α, β) som 2 × 2-matriser, opp til fase. På koordinaten <i>z</i> = β/α blir de Möbius-transformasjoner:</p>
+<p class="eq"><i>X</i> :   <i>z</i> ↦ <span class="frac"><span class="num">1</span><span><i>z</i></span></span> ,     <i>S</i> :   <i>z</i> ↦ <i>i</i> <i>z</i> ,     <i>H</i> :   <i>z</i> ↦ <span class="frac"><span class="num">1 − <i>z</i></span><span>1 + <i>z</i></span></span> .</p>
+<p>Begrunnelse: <i>X</i> bytter α og β. <i>S</i> sender β til <i>i</i>β og lar α stå. Hadamard sender (α, β) til ((α + β)/√2, (α − β)/√2), så det nye forholdet er (α − β)/(α + β) = (1 − <i>z</i>)/(1 + <i>z</i>). Disse tre genererer, opp til fase, oktaedergruppen av rotasjoner av Bloch-sfæren, med 24 elementer.</p>
+<p><span class="def">DEFINISJON</span> La en Clifford-port virke på π, og hold <i>x</i><sub>0</sub> fast. Da settes</p>
+<p class="eq">π′ = <i>U</i> π ,    ω′<sup><i>A</i></sup> = <i>i</i> <i>x</i><sub>0</sub><sup><i>AA</i>′</sup> π′<sub><i>A</i>′</sub> .</p>
+<p>Da ligger den nye twistoren fortsatt i L(<i>x</i><sub>0</sub>), fordi insidensrelasjonen med det samme <i>x</i><sub>0</sub> er brukt på nytt. På linjekoordinaten virker porten som den samme Möbius-transformasjonen som på Riemann-sfæren.</p>
+<div class="box-h"><span class="hyp">HYPOTESE</span> At <i>x</i><sub>0</sub> skal holdes fast under Clifford-operasjonen, er et valg. En Lorentz-transformasjon ville flyttet romtidspunktet og dermed twist-sektoren. Det er ikke vist at Clifford-virkningen på twist-sektoren gir noen annen feilundertrykkelse enn den vanlige virkningen på Riemann-sfæren.</div>
+<h3>7. Påstand, forutsetninger og bevis</h3>
+<p><strong>Påstand A (standard).</strong> Forutsetninger: |ψ⟩ = α|0⟩ + β|1⟩ er ren og normert, og stereografisk projeksjon tas fra sørpolen. Da er Bloch-sfæren, <i>CP</i><sup>1</sup> og Riemann-sfæren samme rom, og <i>z</i> = β/α er den stereografiske koordinaten.</p>
+<p><em>Bevis.</em> Bloch-vektoren har lengde 1 for en ren normert tilstand. Innsetting av α = cos(θ/2) og β = <i>e</i><sup><i>i</i>φ</sup> sin(θ/2) i (<i>r</i><sub>x</sub> + <i>i</i> <i>r</i><sub>y</sub>)/(1 + <i>r</i><sub>z</sub>) gir β/α, som vist i avsnitt 2. Global fase faller bort i forholdet. ∎</p>
+<p><strong>Påstand B (standard).</strong> Forutsetning: <i>x</i><sub>0</sub> er et fast romtidspunkt. Da er twist-sektoren L(<i>x</i><sub>0</sub>) en projektiv linje i <i>CP</i><sup>3</sup>, isomorf med <i>CP</i><sup>1</sup>.</p>
+<p><em>Bevis.</em> Insidensrelasjonen bestemmer ω entydig fra π. Den projektive friheten i π er én kompleks koordinat opp til skala, altså <i>CP</i><sup>1</sup>. ∎</p>
+<p><strong>Påstand C (definisjon, ikke etablert fysikk).</strong> Forutsetninger: <i>x</i><sub>0</sub> er valgt, og π<sub><i>A</i>′</sub> settes lik (α, β). Da er Φ<sub><i>x</i><sub>0</sub></sub> en veldefinert, injektiv avbildning fra rene qubit-tilstander inn i twist-sektoren L(<i>x</i><sub>0</sub>), og den er bijektiv inn på denne sektoren.</p>
+<p><em>Bevis.</em> Veldefinerthet følger av at felles skalering av (α, β) skalerer twistoren. Injektivitet følger av at π bestemmer punktet på linjen. Surjektivitet følger av at hvert π gir et punkt på linjen, og at hvert slikt π kan leses som en qubit-spinor opp til skala. ∎</p>
+<div class="box-h"><span class="hyp">HYPOTESE</span> Påstand C viser at avbildningen er matematisk veldefinert når definisjonene er valgt. Den viser ikke at naturen identifiserer qubiten med denne twistoren, og den sier ikke hva <i>x</i><sub>0</sub> er for en qubit.</div>
+<p><strong>Påstand D (standard på Riemann-sfæren, definert i twistorbildet).</strong> Forutsetninger: Clifford-porten virker på π, og <i>x</i><sub>0</sub> holdes fast. Da avbilder den twist-sektoren på seg selv, og virkningen på linjekoordinaten er den samme Möbius-transformasjonen som Clifford-porten gir på Riemann-sfæren.</p>
+<p><em>Bevis.</em> ω′ er definert ved insidens med samme <i>x</i><sub>0</sub>, så bildet blir i L(<i>x</i><sub>0</sub>). Linjekoordinaten er forholdet mellom komponentene av π, og det forholdet transformeres av <i>X</i>, <i>S</i> og <i>H</i> som i avsnitt 6. ∎</p>
+<div class="box-h"><span class="hyp">HYPOTESE</span> Det følger ikke av påstand D at en Clifford-operasjon, eller en projeksjon bygget på oktaedersymmetrien, reduserer spredningen i et støyensemble mer enn vanlig Clifford-twirling. Det er heller ikke vist at twistor-innleiringen endrer destillasjonsraten.</div>
+<h3>8. Hva som gjenstår</h3>
+<ol>
+<li>En begrunnelse for valget av referansepunktet <i>x</i><sub>0</sub> når objektet er en qubit.</li>
+<li>Et argument for at nettopp insidensinnleiringen, og ikke en annen innleiring av <i>CP</i><sup>1</sup> i <i>CP</i><sup>3</sup>, er den relevante.</li>
+<li>En definisjon av hvordan blandede tilstander, som ikke ligger på Riemann-sfæren, skal representeres i twist-sektoren.</li>
+<li>Et bevis eller moteksempel på at bildet under Clifford-operasjoner eller oktaederprojeksjon gir en målbar forskjell fra standard kvantefeilretting.</li>
+</ol>
+<p class="src">Standardgrunnlag: stereografisk projeksjon mellom Bloch-sfæren og Riemann-sfæren; Penroses twistor Z<sup>α</sup> = (ω<sup>A</sup>, π<sub>A′</sub>) og insidensrelasjonen ω<sup>A</sup> = i x<sup>AA′</sup> π<sub>A′</sub>; Möbius-virkningen av énkubit-Clifford-gruppen på Riemann-sfæren.</p>
+
+
+<h2 class="part">Del IV. Rotasjon på en Möbius-stripe og twistor-basert kvantefeilretting</h2>
+
+
+
+<p class="meta">Merking: <span class="std">STANDARD</span> er etablert matematikk eller fysikk. <span class="def">DEFINISJON</span> er et valg i dette notatet. <span class="hyp">HYPOTESE</span> er en påstand som ikke er etablert.</p>
+<p><b>Hovedresultat.</b> Én runde langs midtlinjen på en Möbius-stripe snur tverretningen, og to runder gjenoppretter den. Dette gir ikke i seg selv en vilkårlig faseport eller en ny metode for å fjerne feil. De attraktive fikspunktene som er relevante for feilretting, hører til destillasjonsavbildninger på Riemann-sfæren. En rotasjon på selve stripen har ingen slike attraktive fikspunkter.</p>
+<p><span class="std">STANDARD</span> En <b>Möbius-transformasjon</b> er en brøklineær avbildning <i>z</i> ↦ (<i>az</i> + <i>b</i>)/(<i>cz</i> + <i>d</i>) av Riemann-sfæren. Slik virker Clifford-portene i forrige notat. En <b>Möbius-stripe</b> er en ikke-orienterbar flate. De to er forskjellige matematiske objekter. Dette notatet handler om stripen.</p>
+<div class="box-d"><span class="def">DEFINISJON</span> La stripen være
+<p class="eq"><i>M</i> = ( ℝ × [−1, 1] ) / ∼ ,    (<i>u</i>, <i>v</i>) ∼ (<i>u</i> + 2π, −<i>v</i>) .</p>
+Her er <i>u</i> koordinaten langs stripen og <i>v</i> koordinaten på tvers. Midtlinjen er <i>v</i> = 0. Forskyvningen langs stripen defineres ved <i>F</i><sub>δ</sub>[<i>u</i>, <i>v</i>] = [<i>u</i> + δ, <i>v</i>]. Den er veldefinert fordi den kommuterer med identifikasjonen.</div>
+<h3>1. Hvilken fase akkumuleres per runde?</h3>
+<p><span class="std">STANDARD</span> I den vanlige innleiringen kan tverretningen skrives med vinkelen <i>u</i>/2:</p>
+<p class="eq">(<i>R</i> + <i>v</i> cos(<i>u</i>/2)) cos <i>u</i> ,   (<i>R</i> + <i>v</i> cos(<i>u</i>/2)) sin <i>u</i> ,   <i>v</i> sin(<i>u</i>/2) ,    <i>R</i> &gt; 1 .</p>
+<p>Tverrsnittet dreier seg π når <i>u</i> øker med 2π. Hvis en reell tverrkomponent føres rundt med den flate forbindelsen, får den faktoren −1 = <i>e</i><sup><i>i</i>π</sup> etter én runde og +1 etter to. Etter <i>n</i> runder er faktoren (−1)<sup><i>n</i></sup>.</p>
+<p><span class="std">STANDARD</span> En kvantetilstand som føres adiabatisk rundt en lukket sløyfe, kan få en geometrisk fase i tillegg til den dynamiske fasen [Berry 1984]. For spinn 1/2 er Berry-fasen −Ω/2 for tilstanden langs feltet og +Ω/2 for tilstanden mot feltet, der Ω er romvinkelen sløyfen omslutter. Wang mfl. (2022) målte Berry-faser i optiske Möbius-mikrokaviteter. Tidligere teoretiske arbeider forutså en fase på π, men de observerte også variable faser mindre enn π for elliptisk polarisasjon.</p>
+<div class="box-d"><span class="def">DEFINISJON</span> For å undersøke en generell fase, innfør en ekstra U(1)-forbindelse. La én komponent av qubiten få faktoren <i>e</i><sup><i>i</i>φ</sup> per runde, mens den andre ikke gjør det. Vinkelen φ er da en tilleggsparameter; topologien bestemmer den ikke.</div>
+<p><span class="hyp">HYPOTESE</span> At en qubit i rammeverket faktisk transporteres langs en slik stripe, og at den målte fasen er knyttet til twistor-innleiringen Φ<sub><i>x</i>0</sub>, er ikke vist.</p>
+<p><span class="fail">Hva som ikke følger.</span> En felles fase på hele tilstandsvektoren er en global fase og endrer ikke <i>z</i> = β/α. Bare en relativ fase mellom α og β flytter punktet på Riemann-sfæren. En bane på stripen er heller ikke automatisk en bane på Bloch-sfæren, så romvinkelen Ω er ikke gitt av stripens koordinat <i>u</i>.</p>
+<h3>2. Én runde snur tverretningen</h3>
+<p><span class="std">STANDARD</span> Forskyvningen én hel runde gir <i>F</i><sub>2π</sub>[<i>u</i>, <i>v</i>] = [<i>u</i> + 2π, <i>v</i>] = [<i>u</i>, −<i>v</i>], og <i>F</i><sub>4π</sub> er identiteten. Et punkt på midtlinjen kommer tilbake til samme punkt, men en lokalt valgt orientering og normalen er snudd. Et randpunkt kommer ikke tilbake etter én runde rundt midtlinjen. Randen er én enkelt sirkel som går to ganger rundt midtlinjen. Den orienterbare dobbeltoverdekningen av stripen er en sylinder.</p>
+<p><span class="std">STANDARD</span> For en spinor er rotasjonen om <i>z</i>-aksen</p>
+<p class="eq"><i>U</i>(φ) = exp(−<i>i</i>φ σ<sub>z</sub>/2) = diag(<i>e</i><sup>−<i>i</i>φ/2</sup>, <i>e</i><sup><i>i</i>φ/2</sup>) ,    <i>U</i>(2π) = −<i>I</i> ,    <i>U</i>(4π) = <i>I</i> .</p>
+<p>Dette kommer fra dobbeltoverdekningen SU(2) → SO(3). Fortegnet ble observert med nøytroninterferometri av Rauch mfl. (1975). På Riemann-sfæren er virkningen <i>z</i> ↦ <i>e</i><sup><i>i</i>φ</sup><i>z</i>, så etter 2π er <i>z</i> uendret. Beugeling, Quelle og Morais Smith (2014) bruker den orienterbare dobbeltoverdekningen som analogi når de definerer spinn på et Möbius-bånd.</p>
+<p><span class="def">DEFINISJON</span> Som en mulig qubit-modell kan fortegnsskiftet i tverretningen kodes lineært som Pauli-porten <i>Z</i> = diag(1, −1), som gir <i>z</i> ↦ −<i>z</i>, eller som <i>X</i>, som bytter om to kanaler og gir <i>z</i> ↦ 1/<i>z</i>. Begge er valg.</p>
+<p><span class="hyp">HYPOTESE</span> At den fysiske qubiten i twistor-rammeverket følger en av disse kodingene, må begrunnes særskilt.</p>
+<p><span class="fail">Hva som ikke følger.</span> Speilingen på stripen snur orienteringen. En 2π-rotasjon av en spinor er en orienteringsbevarende rotasjon og gir bare et globalt fortegn. At begge gjentar seg etter to runder, gjør dem ikke til samme fenomen. Den forrige twist-sektoren <i>L</i>(<i>x</i><sub>0</sub>) er en kopi av <i>CP</i><sup>1</sup>, som er orienterbar, og er derfor ikke selv en Möbius-stripe.</p>
+<h3>3. Er dette en vinkelavhengig faseport utenfor Clifford-gruppen?</h3>
+<p><span class="std">STANDARD</span> Definer faseporten <i>P</i>(φ) = diag(1, <i>e</i><sup><i>i</i>φ</sup>). Den gir <i>z</i> ↦ <i>e</i><sup><i>i</i>φ</sup><i>z</i>. Konjugering av Pauli-operatorene gir</p>
+<p class="eq"><i>P</i>(φ) <i>Z</i> <i>P</i>(φ)<sup>†</sup> = <i>Z</i> ,    <i>P</i>(φ) <i>X</i> <i>P</i>(φ)<sup>†</sup> = cos φ <i>X</i> + sin φ <i>Y</i> .</p>
+<p>Høyresiden er en Pauli-operator opp til fase nøyaktig når φ = <i>k</i>π/2 for et heltall <i>k</i>. Da er <i>P</i>(φ) en potens av <i>S</i>. For alle andre vinkler ligger porten utenfor Clifford-gruppen. For eksempel er <i>S</i> = <i>P</i>(π/2) Clifford, mens <i>T</i> = <i>P</i>(π/4) ikke er det.</p>
+<p><span class="def">DEFINISJON</span> Kombiner fortegnsskiftet med den ekstra fasen fra avsnitt 1 til <i>Q</i>(φ) = diag(1, −<i>e</i><sup><i>i</i>φ</sup>) = <i>P</i>(φ + π). Dette er en valgt modell for én runde.</p>
+<p><span class="std">STANDARD</span> I forrige notat løftes en port til twist-sektoren ved å la den virke på π og holde <i>x</i><sub>0</sub> fast. Med samme løft virker <i>Q</i>(φ) på linjekoordinaten nøyaktig som på Riemann-sfæren. Twistor-innleiringen gir ingen ny port.</p>
+<p><span class="hyp">HYPOTESE</span> At stripen fysisk realiserer en kontinuerlig justerbar ikke-Clifford-port, krever en mekanisme som fastsetter φ. Den er ikke konstruert her.</p>
+<p><span class="fail">Hva som ikke følger.</span> Den rene topologiske monodromien, kodet som <i>Z</i> eller <i>X</i>, er en Clifford-port. En orienteringssnuende avbildning som kompleks konjugasjon, <i>z</i> ↦ konjugert(<i>z</i>), er antiholomorf og kan ikke være en unitær faseport. Én og samme runde kan derfor ikke uten videre beskrives både som en speiling og som en faseport.</p>
+<h3>4. Kan koherente feil modelleres som slike rotasjoner?</h3>
+<p><span class="std">STANDARD</span> En koherent fasefeil er en unitær overrotasjon, for eksempel <i>E</i>(ε) = <i>P</i>(ε). Den sender <i>z</i> til <i>e</i><sup><i>i</i>ε</sup><i>z</i>. Etter <i>n</i> like feil er vinkelen <i>n</i>ε. For |+⟩ = (|0⟩ + |1⟩)/√2 er infideliteten</p>
+<p class="eq">1 − |⟨+| <i>E</i>(ε) |+⟩|<sup>2</sup> = sin<sup>2</sup>(ε/2) ≈ ε<sup>2</sup>/4 .</p>
+<p>En ren tilstand forblir ren under én slik feil. Pauli-twirling gjør koherente feil om til stokastisk Pauli-støy [Wallman og Emerson 2016].</p>
+<p><span class="std">STANDARD</span> Noen koherente feil kan oppheves med et ekko. Siden <i>X</i> <i>P</i>(ε) <i>X</i> = <i>e</i><sup><i>i</i>ε</sup> <i>P</i>(−ε), er</p>
+<p class="eq"><i>P</i>(ε) · <i>X</i> <i>P</i>(ε) <i>X</i> = <i>e</i><sup><i>i</i>ε</sup> <i>I</i> .</p>
+<p>Mac Loughlin og Sanchez (2026) foreslår et teoretisk rammeverk der en Möbius-randbetingelse gir en tilsvarende kansellering av førsteordens koherente feil. De understreker selv at dette krever bestemte symmetri- og dynamikkbetingelser og ikke følger av ikke-orienterbarhet alene.</p>
+<div class="box-d"><span class="def">DEFINISJON</span> La feilvinkelen ε være lik den ekstra relative fasen φ som qubiten får per runde. Da beskriver samme formel begge deler.</div>
+<p><span class="hyp">HYPOTESE</span> At virkelige koherente feil i rammeverket skyldes transport på en Möbius-stripe, er en hypotese.</p>
+<p><span class="fail">Hva som ikke følger.</span> Ekkoet fjerner bare feilkomponenter som skifter fortegn under den valgte omvendingen. En feil om samme akse som omvendingen blir ikke opphevet. Hvis feilvinkelen varierer tilfeldig fra kjøring til kjøring, blir gjennomsnittstilstanden blandet, og den kan ikke beskrives med ett punkt på Riemann-sfæren.</p>
+<h3>5. Magic state distillation og rotasjonsvinkelen</h3>
+<p><span class="std">STANDARD</span> Magic state distillation bruker flere støyfulle kopier av en ikke-stabilisatortilstand, Clifford-operasjoner og målinger til å lage færre og renere kopier [Bravyi og Kitaev 2005, preprint 2004]. Det avgjørende er hvor nær inngangstilstanden er måltilstanden, og om støyen er under terskelen for protokollen. Burton og Anwar (2026) beskriver koherent oppførsel i slike kretser med meromorfe funksjoner på Riemann-sfæren.</p>
+<p><span class="std">STANDARD</span> Vinkelen bestemmer hvilken tilstand som prepareres. For eksempel gir <i>P</i>(φ)|+⟩ tilstanden med <i>z</i> = <i>e</i><sup><i>i</i>φ</sup>. For φ = π/4 er dette en <i>T</i>-type magic state. Avviket ε fra π/4 kan beskrive en koherent feil i inngangen.</p>
+<p><span class="def">DEFINISJON</span> Man kan definere en familie av inngangstilstander |ψ(φ)⟩ = <i>P</i>(φ)|+⟩ og undersøke hvordan en fast destillasjonsprotokoll virker på dem.</p>
+<p><span class="hyp">HYPOTESE</span> At rotasjonsvinkelen på en Möbius-stripe kan brukes som en styringsparameter som forbedrer destillasjonen, er ikke etablert. For å teste det må man sammenligne utgangsfidelitet og suksessannsynlighet med samme protokoll uten stripen.</p>
+<p><span class="fail">Hva som ikke følger.</span> En unitær rotasjon av hver kopi bevarer renheten og avstandene mellom tilstander. Den renser derfor ikke en blandet tilstand. Jeg fant ingen kilde som viser at en runde på en Möbius-stripe erstatter eller forbedrer magic state distillation.</p>
+<h3>6. Ligger løsningene i rotasjonens fikspunkter?</h3>
+<p><span class="std">STANDARD</span> Svaret avhenger av hvilken avbildning man ser på.</p>
+<ul>
+<li><b>Forskyvning langs stripen.</b> <i>F</i><sub>δ</sub>[<i>u</i>, <i>v</i>] = [<i>u</i>, <i>v</i>] krever at δ er et helt multiplum av 2π. Hvis δ = 4π<i>k</i>, er avbildningen identiteten, og alle punkter er faste. Hvis δ = 2π + 4π<i>k</i>, må <i>v</i> = −<i>v</i>, så fikspunktene er nøyaktig hele midtlinjen <i>v</i> = 0. For alle andre δ finnes ingen fikspunkter. En rotasjon av en sirkel med en vinkel som ikke er et helt multiplum av 2π, har ingen fikspunkter.</li>
+<li><b>Faseport på Riemann-sfæren.</b> Hvis <i>e</i><sup><i>i</i>φ</sup> ≠ 1, har <i>z</i> ↦ <i>e</i><sup><i>i</i>φ</sup><i>z</i> fikspunktene <i>z</i> = 0 og <i>z</i> = ∞, det vil si |0⟩ og |1⟩. På ekvator |<i>z</i>| = 1 finnes ingen fikspunkter. Derivasjonen har absoluttverdi 1, så punktene er nøytrale: nærliggende tilstander blir verken trukket inn eller skjøvet bort.</li>
+<li><b>Clifford-rotasjoner.</b> Hos Burton og Anwar er H- og F-tilstandene fikspunkter for visse Clifford-rotasjoner, i midten av henholdsvis kantene og flatene på oktaederet. Også disse rotasjonene er isometrier og trekker ikke nærliggende tilstander inn.</li>
+<li><b>Destillasjon.</b> Burton og Anwar karakteriserer destillasjonspunkter ved fikspunkter for en meromorf dekoder, <i>f</i>(<i>z</i>) = <i>z</i>, eller opp til en Clifford-korreksjon. Et fikspunkt er attraktivt når |<i>f</i>′(<i>z</i>*)| &lt; 1. Hvis <i>f</i>′(<i>z</i>*) = 0, undertrykkes små avvik raskere enn lineært. Dette er den presise betydningen av at løsningene kan «bo» i fikspunkter.</li>
+</ul>
+<p><span class="def">DEFINISJON</span> I dette rammeverket kan man skille mellom tre avbildninger: forskyvningen <i>F</i><sub>δ</sub> på stripen, faseporten <i>P</i>(φ) på <i>L</i>(<i>x</i><sub>0</sub>) og en destillasjonsavbildning <i>f</i>. Bare den siste er i utgangspunktet laget for å redusere feil.</p>
+<p><span class="hyp">HYPOTESE</span> En svakere hypotese er at en destillasjonsavbildning kan defineres på en Möbius-stripe, og at dens attraktive fikspunkter da svarer til korrigerte tilstander. En slik avbildning er ikke definert her.</p>
+<p><span class="fail">Hva som ikke følger.</span> Forskyvningen <i>F</i><sub>δ</sub> bevarer |<i>v</i>| og flytter alle punkter like langt langs stripen. Den har derfor ingen attraktive fikspunkter. Midtlinjen er fast under <i>F</i><sub>2π</sub>, men punkter utenfor den nærmer seg ikke midtlinjen ved gjentakelse. Fikspunktene til faseporten er stabilisatortilstander, ikke korrigerte magic states.</p>
+<h3>Litteratur</h3>
+<ol class="refs">
+<li>Michael V. Berry (1984). <a href="https://doi.org/10.1098/rspa.1984.0023">Quantal phase factors accompanying adiabatic changes</a>. Innfører den geometriske fasen ved adiabatisk transport rundt en lukket sløyfe.</li>
+<li>H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess og U. Bonse (1975). <a href="https://doi.org/10.1016/0375-9601(75)90798-7">Verification of coherent spinor rotation of fermions</a>. Nøytroninterferometri som viser fortegnsskiftet for en spinor etter en 2π-rotasjon.</li>
+<li>Sergei Bravyi og Alexei Kitaev (2004; publisert 2005). <a href="https://arxiv.org/abs/quant-ph/0403025">Universal Quantum Computation with ideal Clifford gates and noisy ancillas</a>. Grunnleggende arbeid om magic state distillation.</li>
+<li>H. Bombin og M. A. Martin-Delgado (2006). <a href="https://arxiv.org/abs/quant-ph/0605094">Homological Error Correction: Classical and Quantum Codes</a>. Viser blant annet at deres homologiske koder på ikke-orienterbare flater ikke kan bygges av qudits med dimensjon større enn 2.</li>
+<li>Diego Julio Cirilo-Lombardo (2012). <a href="https://arxiv.org/abs/1204.5784">Quantum particle on a Mobius strip, coherent states and projection operators</a>. Konstruerer koherente tilstander for en kvantepartikkel på en Möbius-stripe og sammenligner med spinn 1/2.</li>
+<li>Thiago Prudencio og Diego Julio Cirilo-Lombardo (2014). <a href="https://arxiv.org/abs/1402.0500">Entanglement And Non-Trivial Topologies</a>. Konstruerer koherente og sammenfiltrede tilstander på torus, Möbius-stripe og kombinasjoner av disse.</li>
+<li>W. Beugeling, A. Quelle og C. Morais Smith (2014). <a href="https://arxiv.org/abs/1403.6998">Nontrivial topological states on a Möbius band</a>. Undersøker topologiske tilstander på et Möbius-bånd og bruker dobbeltoverdekningen til å diskutere spinn.</li>
+<li>AtMa P. O. Chan, Jeffrey C. Y. Teo og Shinsei Ryu (2015). <a href="https://arxiv.org/abs/1509.03920">Topological Phases on Non-orientable Surfaces: Twisting by Parity Symmetry</a>. Topologiske faser på Möbius-stripe, reelt projektivt plan og Klein-flaske.</li>
+<li>Joel J. Wallman og Joseph Emerson (2015; publisert 2016). <a href="https://arxiv.org/abs/1512.01098">Noise tailoring for scalable quantum computation via randomized compiling</a>. Gjør koherente feil om til stokastisk Pauli-støy.</li>
+<li>Kaavya Sahay og Benjamin J. Brown (2021). <a href="https://arxiv.org/abs/2108.11395">A decoder for the triangular color code by matching on a Möbius strip</a>. Dekoder for den triangulære fargekoden, der syndromfeil matches på en flate med Möbius-topologi. Selve koden er plan.</li>
+<li>Jiawei Wang mfl. (2022). <a href="https://arxiv.org/abs/2206.04485">Experimental Observation of Berry Phases in Optical Moebius-strip Microcavities</a>. Eksperimentell måling av Berry-faser i optiske Möbius-mikrokaviteter.</li>
+<li>Christophe Vuillot, Alessandro Ciani og Barbara M. Terhal (2023). <a href="https://arxiv.org/abs/2303.13723">Homological Quantum Rotor Codes: Logical Qubits from Torsion</a>. Rotorkoder der det reelle projektive planet eller en Möbius-stripe koder én qubit.</li>
+<li>Ryohei Kobayashi og Guanyu Zhu (2023; publisert 2024). <a href="https://arxiv.org/abs/2310.06917">Cross-cap defects and fault-tolerant logical gates in the surface code and the honeycomb Floquet code</a>. Ikke-orienterbare flater gir en feiltolerant logisk Hadamard-port i den toriske koden.</li>
+<li>Lorenzo Valentini, Diego Forlivesi og Marco Chiani (2025). <a href="https://arxiv.org/abs/2502.19089">Cylindrical and Möbius Quantum Codes for Asymmetric Pauli Errors</a>. CSS-koder på sylinder og Möbius-stripe for asymmetriske Pauli-feil.</li>
+<li>Simon Burton og Hussain Anwar (2026). <a href="https://arxiv.org/abs/2605.06251">Meromorphic Quantum Computing</a>. Riemann-sfæren, Kleins oktaederfunksjon og fikspunkter for koherent magic state distillation.</li>
+<li>José Luis Mac Loughlin og Norma G. Sanchez (2026). <a href="https://doi.org/10.3390/universe12110343">Möbius Quantum Computation: A New Topological Framework for Quantum Information Processing</a>. Teoretisk forslag om Möbius-randbetingelser og kansellering av koherente feil under bestemte betingelser.</li>
+</ol>
+<p class="src">Jeg fant ingen publikasjon som direkte kobler Möbius-stripen til twistor-basert kvantefeilretting eller til magic state distillation. Det betyr ikke at en slik publikasjon ikke kan finnes.</p>
+
+
+</body>
+</html>
