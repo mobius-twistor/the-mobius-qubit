@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Möbius Qubit: Folding quantum errors with twistors and E₇</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  body { font-family: "Liberation Serif", "DejaVu Serif", serif; color: #1c1917; font-size: 10.6pt; line-height: 1.38; margin: 0; }
+  h1 { font-family: "Liberation Sans", sans-serif; font-size: 18pt; line-height: 1.2; margin: 0 0 8px; color: #0f172a; }
+  h2.part { font-family: "Liberation Sans", sans-serif; font-size: 14pt; color: #0f172a; background: #f1f5f9; border-left: 4px solid #1e3a5f; padding: 6px 10px; margin: 18px 0 10px; page-break-before: always; page-break-after: avoid; }
+  h2.part.first { page-break-before: auto; margin-top: 14px; }
+  h3 { font-family: "Liberation Sans", sans-serif; font-size: 11.8pt; color: #1e3a5f; margin: 13px 0 5px; border-bottom: 1px solid #d6d3d1; padding-bottom: 2px; page-break-after: avoid; }
+  p { margin: 0 0 6px; }
+  ul, ol { margin: 2px 0 8px; padding-left: 20px; }
+  li { margin: 0 0 3px; }
+  .kicker { font-family: "Liberation Sans", sans-serif; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; color: #57534e; margin: 0 0 4px; }
+  .meta { font-size: 9.5pt; color: #44403c; }
+  .toc { background: #fafaf9; border: 1px solid #e7e5e4; padding: 10px 14px; margin: 10px 0 14px; }
+  .toc-title { font-family: "Liberation Sans", sans-serif; font-size: 10.5pt; font-weight: 700; color: #1e3a5f; margin: 0 0 6px; }
+  .toc ol { margin: 0; padding-left: 18px; }
+  .toc li { margin: 0 0 3px; font-size: 10pt; }
+  .eq { text-align: center; margin: 7px 0 8px; font-size: 11.2pt; page-break-inside: avoid; }
+  .std { display: inline-block; font-family: "Liberation Sans", sans-serif; font-size: 7.8pt; font-weight: 700; letter-spacing: .04em; color: #14532d; background: #dcfce7; border-radius: 3px; padding: 1px 5px; margin-right: 4px; vertical-align: 1px; }
+  .hyp { display: inline-block; font-family: "Liberation Sans", sans-serif; font-size: 7.8pt; font-weight: 700; letter-spacing: .04em; color: #9a3412; background: #ffedd5; border-radius: 3px; padding: 1px 5px; margin-right: 4px; vertical-align: 1px; }
+  .def { display: inline-block; font-family: "Liberation Sans", sans-serif; font-size: 7.8pt; font-weight: 700; letter-spacing: .04em; color: #1e3a5f; background: #e0e7ff; border-radius: 3px; padding: 1px 5px; margin-right: 4px; vertical-align: 1px; }
+  .gap { display: inline-block; font-family: "Liberation Sans", sans-serif; font-size: 7.8pt; font-weight: 700; letter-spacing: .04em; color: #854d0e; background: #fef9c3; border-radius: 3px; padding: 1px 5px; margin-right: 4px; vertical-align: 1px; }
+  .box-h { background: #fff7ed; border-left: 3px solid #c2410c; padding: 6px 9px; margin: 6px 0 8px; page-break-inside: avoid; }
+  .box-d { background: #eef2ff; border-left: 3px solid #3730a3; padding: 6px 9px; margin: 6px 0 8px; page-break-inside: avoid; }
+  .box-g { background: #fefce8; border-left: 3px solid #ca8a04; padding: 5px 9px; margin: 5px 0 7px; font-size: 9.8pt; page-break-inside: avoid; }
+  .box-rev { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #15803d; padding: 8px 12px; margin: 10px 0 14px; font-size: 9.6pt; page-break-inside: avoid; }
+  .box-rev p.rev-title { font-family: "Liberation Sans", sans-serif; font-size: 10pt; font-weight: 700; color: #14532d; margin: 0 0 5px; }
+  .box-rev ul { margin: 2px 0 2px; padding-left: 18px; }
+  .note { font-size: 9.6pt; color: #44403c; }
+  .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 2px; }
+  .frac > span { display: block; padding: 0 4px; }
+  .frac > span.num { border-bottom: 1px solid #1c1917; }
+  .mat { display: inline-grid; grid-template-columns: auto auto; gap: 0 10px; vertical-align: middle; border-left: 1.4px solid #1c1917; border-right: 1.4px solid #1c1917; padding: 1px 7px; margin: 0 3px; text-align: center; }
+  h3, h3 + p { page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 8px; font-size: 9.8pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #d6d3d1; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #f5f5f4; font-family: "Liberation Sans", sans-serif; font-size: 9.2pt; }
+  i { font-style: italic; }
+  .cal { font-family: "URW Chancery L", "DejaVu Serif", "Liberation Serif", serif; font-style: italic; font-weight: 600; }
+  .src { font-size: 9.4pt; color: #44403c; }
+  .fail { font-weight: 700; }
+  .refs { font-size: 9.3pt; line-height: 1.3; }
+  .refs li { margin-bottom: 4px; break-inside: avoid; }
+  a { color: #1e3a5f; text-decoration: none; }
+  p, li { orphans: 3; widows: 3; }
+</style>
+</head>
+<body>
+<p class="kicker">Combined Working Draft (v2, English translation) · Original notes 26 December 2026 · Compiled 28 December 2026 · Revised 1 January 2027</p>
+<h1>The Möbius Qubit: Folding quantum errors with twistors and <i>E</i><sub>7</sub></h1>
+<p class="meta"><em>English translation of the revised Norwegian working draft</em> (<code>kvanteteori-samlet-v2</code>). This document collects all four working drafts from 26 December 2026 into a single file for technical evaluation: the eight-part conceptual framework draft, the formula notes with Klein's octahedral function and marked gaps, the note on mapping the qubit coordinate to a twistor, and the note on rotation on a Möbius strip. Throughout the document, a strict distinction is maintained between <span class="std">STANDARD</span> (established mathematics or physics), <span class="def">DEFINITION</span> (choices made in this framework), <span class="hyp">HYPOTHESIS</span> (unestablished claims), and <span class="gap">FORMULA MISSING</span> (open gaps).</p>
+
+<div class="box-rev">
+  <p class="rev-title">Revisions (1 January 2027)</p>
+  <p>Changes relative to the 28 December 2026 Norwegian compilation (v1), based on the Lean 4 formalization and numerical checks:</p>
+  <ul>
+    <li><strong>H-state coordinates (Part I §2, Part II §2):</strong> Filled in all 12 stereographic coordinates on the Riemann sphere explicitly as the roots of the edge polynomial <i>z</i><sup>12</sup> − 33<i>z</i><sup>8</sup> − 33<i>z</i><sup>4</sup> + 1 = 0: <i>z</i> = ±(√2 − 1), ±(√2 + 1), ±<i>i</i>(√2 − 1), ±<i>i</i>(√2 + 1), and (±1 ± <i>i</i>)/√2 (with the canonical H-state at <i>z</i> = tan(π/8) = √2 − 1, where <i>E</i><sub>7</sub>(<i>z</i>) = 1).</li>
+    <li><strong>Exact 15-to-1 distillation error (Part II §8):</strong> Added exact output error rates from the rational formula alongside the leading-order approximation 35<i>p</i><sup>3</sup>. At <i>p</i> = 0.10, exact <i>p</i><sub>out</sub> ≈ 0.0477 (not 0.035); at <i>p</i> = 0.01, exact <i>p</i><sub>out</sub> ≈ 3.61 × 10<sup>−5</sup>; at <i>p</i> = 0.001, exact <i>p</i><sub>out</sub> ≈ 3.51 × 10<sup>−8</sup>. The threshold <i>p</i><sub>out</sub> = <i>p</i> lies at <i>p</i> ≈ 0.1415.</li>
+    <li><strong>Clarification of <i>E</i><sub>7</sub> naming and the "if and only if" claim (Part I §3, Part II §4):</strong> Explicitly distinguished in Part I §3 between Klein's octahedral function <i>E</i><sub>7</sub>(<i>z</i>) (invariant under the 24-element projective single-qubit Clifford/octahedral group) and the exceptional Lie group/algebra E<sub>7</sub> (as in Duff and Ferrara 2006/2007). Noted that invariance under the Clifford generators is formally proved in Lean, whereas the full "if and only if" orbit characterization is numerically checked, not formally proved for all points.</li>
+    <li><strong>Formatting and minor fixes:</strong> Corrected unformatted LaTeX tokens in Part I §4 (<i>Z</i><sup>α</sup>, ω<sup><i>A</i></sup>, π<sub><i>A</i>′</sub>) and a subscript typo in Part IV §1, and adjusted wording to "the author's own framework" in Part I. None of the author's ideas or physical hypotheses were altered.</li>
+  </ul>
+</div>
+
+<div class="toc">
+  <p class="toc-title">Contents</p>
+  <ol>
+    <li><strong>Part I:</strong> Structured framework draft (eight sections and open questions)</li>
+    <li><strong>Part II:</strong> Formulas for the twistor-based quantum error correction draft (including the octahedral function <i>E</i><sub>7</sub> and open gaps)</li>
+    <li><strong>Part III:</strong> Mapping from the qubit coordinate <i>z</i> = β/α to a twistor</li>
+    <li><strong>Part IV:</strong> Rotation on a Möbius strip and twistor-based quantum error correction</li>
+  </ol>
+</div>
+
+<h2 class="part first">Part I. Structured Framework Draft</h2>
+<p class="meta"><strong>Status:</strong> Working draft, 26 December 2026 (revised 1 January 2027). Conceptual mathematics. Passages marked <span class="gap">FORMULA MISSING</span> are open gaps that must be filled before the framework can be evaluated technically.</p>
+<p class="meta"><strong>Note:</strong> This is a draft of the author's own framework. Parts of it build on published mathematics (the Riemann sphere, Klein's octahedral function, magic state distillation). Other parts—in particular twistor space as a bridge, the toroidal light-path structure, and microscopic wormholes—are hypotheses not established in the literature.</p>
+
+<h3>1. Noisy magic states and coherent errors on the Riemann sphere</h3>
+<p>A pure single-qubit state can be written, up to a global phase, as a point on the Bloch sphere. Under stereographic projection, the Bloch sphere is identified with the Riemann sphere, the extended complex plane <i>Ĉ</i> = <i>C</i> ∪ {∞}.</p>
+<p>A pure state |ψ⟩ = α |0⟩ + β |1⟩ then corresponds to the coordinate</p>
+<p class="eq"><i>z</i> = <span class="frac"><span class="num">β</span><span>α</span></span> ∈ <i>Ĉ</i> .</p>
+<p>Magic states are non-stabilizer states required for universal, fault-tolerant quantum computation. In practice they are noisy. Noise can be divided into:</p>
+<ul>
+<li><strong>Coherent errors:</strong> systematic, unitary deviations, such as a small over-rotation. On the Riemann sphere they move the point along a smooth trajectory.</li>
+<li><strong>Incoherent errors:</strong> stochastic errors that render the state mixed. A mixed state lies <em>inside</em> the Bloch ball rather than on its surface, and therefore cannot be described by a single point on the Riemann sphere alone.</li>
+</ul>
+<p>The framework takes coherent errors as its starting point, because they admit a direct geometric interpretation as a spread of points on the Riemann sphere.</p>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> A model for how a coherent error ε displaces <i>z</i>, for instance <i>z</i> ↦ <i>z</i> + δ<i>z</i>(ε), and how this displacement is to be measured as a distance on the sphere.</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> An extension to mixed states, for instance by letting the density matrix correspond to an interior point of the ball, or through anti-holomorphic functions of <i>z̄</i>.</div>
+
+<h3>2. H- and F-states as scattered points</h3>
+<p>On the Riemann sphere, the stabilizer states sit at the six vertices of an inscribed octahedron:</p>
+<ul>
+<li><i>z</i> = 0 and <i>z</i> = ∞ (eigenstates of <i>Z</i>),</li>
+<li><i>z</i> = ±1 (eigenstates of <i>X</i>),</li>
+<li><i>z</i> = ±<i>i</i> (eigenstates of <i>Y</i>).</li>
+</ul>
+<p><strong>The H-states</strong> are magic states located at the midpoints of the twelve edges of the octahedron. Under stereographic projection from the south pole (<i>z</i> = (<i>r</i><sub>x</sub> + <i>i</i><i>r</i><sub>y</sub>)/(1 + <i>r</i><sub>z</sub>) = β/α), they are the twelve roots of the edge polynomial</p>
+<p class="eq"><i>z</i><sup>12</sup> − 33<i>z</i><sup>8</sup> − 33<i>z</i><sup>4</sup> + 1 = 0 ,</p>
+<p>with explicit coordinates</p>
+<p class="eq"><i>z</i> = ±(√2 − 1) ,   ±(√2 + 1) ,   ±<i>i</i>(√2 − 1) ,   ±<i>i</i>(√2 + 1) ,   <span class="frac"><span class="num">±1 ± <i>i</i></span><span>√2</span></span> .</p>
+<p>The canonical H-state of Part II §2 (with Bloch vector (1, 0, 1)/√2) corresponds to <i>z</i> = tan(π/8) = √2 − 1, where <i>E</i><sub>7</sub>(<i>z</i>) = 1. <strong>The F-states</strong> sit at the midpoints of the eight faces of the octahedron and are the eight roots of</p>
+<p class="eq"><i>z</i><sup>8</sup> + 14<i>z</i><sup>4</sup> + 1 = 0 .</p>
+<p>When a magic state is noisy, it does not sit exactly at its ideal point. An ensemble of noisy H- or F-states therefore forms a cloud of scattered points around the ideal positions.</p>
+<p>Magic state distillation takes several noisy copies and produces fewer, purer copies. Geometrically, this can be viewed as a map that contracts the cloud toward the ideal point, provided that the point is an attractive fixed point of the map.</p>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> A definition of the dispersion measure for the cloud (for instance, the variance of the spherical distance 2 arctan|(<i>z</i> − <i>z</i><sub>0</sub>)/(1 + <i>z̄</i><sub>0</sub> <i>z</i>)|).</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> How the distillation map acts on a cloud rather than on a single point.</div>
+
+<h3>3. Klein's octahedral function as a symmetry projection that folds the spread</h3>
+<p>Klein's octahedral function is the meromorphic function</p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>z</i>) = <span class="frac"><span class="num">108 <i>z</i><sup>4</sup> (<i>z</i><sup>4</sup> − 1)<sup>4</sup></span><span>(<i>z</i><sup>8</sup> + 14<i>z</i><sup>4</sup> + 1)<sup>3</sup></span></span> .</p>
+<p class="note"><strong>Terminology note:</strong> The symbol <i>E</i><sub>7</sub>(<i>z</i>) is used here (following Burton and Anwar, 2026) for Klein's rational octahedral invariant on the Riemann sphere, which is invariant under the 24-element octahedral / projective single-qubit Clifford group. This is a different mathematical object from the exceptional Lie group or Lie algebra E<sub>7</sub> appearing elsewhere in quantum information (for example, Duff and Ferrara 2006/2007 on tripartite entanglement of seven qubits; see Part II §4).</p>
+<p>The function is invariant under the octahedral group, the symmetry group of the octahedron inscribed in the sphere (invariance under the Clifford generators <i>X</i>, <i>S</i>, and <i>H</i> is formally proved in Lean). The claim that two points <i>w</i> and <i>z</i> lie in the same orbit under the projective single-qubit Clifford rotations <em>if and only if</em></p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>w</i>) = <i>E</i><sub>7</sub>(<i>z</i>)</p>
+<p class="note">(the "if and only if" part has been checked numerically for a generic point: the projective Clifford group generated by <i>X</i>, <i>S</i>, and <i>H</i> has 24 elements, a generic orbit has 24 points, and the degree-24 equation <i>E</i><sub>7</sub>(<i>z</i>) = <i>c</i> has all 24 roots inside that orbit; the full equivalence for all points is not formally proved in the Lean file).</p>
+<p>The function can therefore serve as a <strong>symmetry projection</strong>: points differing only by a Clifford symmetry are mapped to the same value. The idea of the framework is that this projection "folds" the spread, gathering points scattered around symmetrically equivalent positions.</p>
+<p>In published work (Burton and Anwar, <em>Meromorphic Quantum Computing</em>, 2026), <i>E</i><sub>7</sub> is used to determine whether a distillation map <i>f</i> distills a state up to a Clifford correction, by examining the solutions of</p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>f</i>(<i>z</i>)) − <i>E</i><sub>7</sub>(<i>z</i>) = 0 .</p>
+<p>For the five-qubit code, this yields solutions at the stabilizer states, the H-states, and the F-states, and F-states can be distilled coherently up to a Clifford correction with coherent error suppression of order <i>O</i>(ε<sup>2</sup>).</p>
+<p>The framework's further claim is stronger: that the projection by <i>E</i><sub>7</sub> itself actively reduces the spread of a noisy ensemble. This has not been demonstrated.</p>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> A precise definition of "folding"—for instance, the image of the cloud under <i>E</i><sub>7</sub>—together with a proof or counterexample showing whether the spread decreases.</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> The relationship between the octahedral function and Klein's <i>j</i>-invariant. They are related but not identical: <i>j</i> is the modular invariant for elliptic curves, whereas <i>E</i><sub>7</sub> is the octahedral invariant on the Riemann sphere. The framework must specify which one is meant, or how they are connected.</div>
+
+<h3>4. Twistor space as a bridge</h3>
+<p>Twistor theory, introduced by Roger Penrose, describes spacetime using complex geometric objects. A central feature is that light rays and null directions in spacetime correspond to points and lines in projective twistor space, and that the Riemann sphere appears as the space of null directions through a point.</p>
+<p>The proposal here is that twistor space may serve as a <strong>bridge</strong> between:</p>
+<ul>
+<li>the projective geometry of qubit states on the Riemann sphere, and</li>
+<li>a geometric description of how information and light propagate.</li>
+</ul>
+<p>Published theoretical work exists that embeds quantum error-correcting codes into twistor space, including Guevara and Hu, <em>Celestial Quantum Error Correction I</em> (2023). There, symmetries of a noncommutative Klein space become the Clifford group, and the construction is embedded into the twistor incidence relation. That work concerns holography and quantum gravity, not magic state distillation.</p>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> An explicit map from the qubit coordinate <i>z</i> on the Riemann sphere to a twistor <i>Z</i><sup>α</sup> = (ω<sup><i>A</i></sup>, π<sub><i>A</i>′</sub>).</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> The incidence relation ω<sup><i>A</i></sup> = <i>i</i> <i>x</i><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub>, and an explanation of what physical quantity <i>x</i> represents when the object is a qubit rather than a spacetime point.</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> How the octahedral symmetry of Section 3 acts inside twistor space.</div>
+
+<h3>5. Toroidal donut structure for light paths</h3>
+<p>The framework proposes that light paths, or the trajectories of light-like information, are organized into a toroidal structure—a "donut." A torus can be described as a product of two circles and possesses two independent cycles.</p>
+<p>A possible motivation is that the celestial sphere in twistor and celestial descriptions is a Riemann sphere, and that periodic or closed light paths may naturally acquire a toroidal topology. At present this is a geometric analogy, not a derivation.</p>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> Parametrization of the torus, e.g., (θ, φ) ∈ <i>S</i><sup>1</sup> × <i>S</i><sup>1</sup>, and which physical quantity each cycle represents.</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> How a point on the Riemann sphere, or a twistor, is mapped onto the torus.</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> What role, if any, the octahedral symmetry plays on the torus.</div>
+
+<h3>6. Microscopic wormholes between entangled particles held open by twistor geometry</h3>
+<p>The framework proposes that entangled particles are connected by microscopic wormholes, and that twistor geometry holds them open.</p>
+<p>This sits close to the speculative ER = EPR idea, which links Einstein–Rosen bridges to quantum entanglement. ER = EPR is a hypothesis in theoretical physics rather than an established result, and it does not claim that wormholes are held open by twistor geometry. The link to twistors is specific to this framework.</p>
+<p>To go beyond analogy, the proposal must specify:</p>
+<ul>
+<li>what is meant by a microscopic wormhole between two qubits,</li>
+<li>which quantity measures whether the wormhole is "open,"</li>
+<li>how twistor geometry affects that quantity,</li>
+<li>and whether entanglement across such a wormhole yields predictions different from standard quantum mechanics.</li>
+</ul>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> A definition of the wormhole's "openness," such as a geometric invariant or a correlation measure.</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> An equation linking this openness to a twistor invariant.</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> The connection between the wormhole and the toroidal structure in Section 5.</div>
+
+<h3>7. Requirement of a testable signature deviating from standard quantum mechanics</h3>
+<p>A framework that merely reformulates known quantum mechanics in a new geometric language can be useful, but it is not a new physical theory. To constitute a new theory, the framework must predict at least one <strong>measurable signature</strong> that deviates from standard quantum mechanics.</p>
+<p>This requirement can be stated as follows:</p>
+<ol>
+<li>The signature must be a concrete observable quantity, such as an error rate, a correlation, or a phase.</li>
+<li>It must have a numerical value or scaling not predicted by standard quantum mechanics.</li>
+<li>The deviation must be large enough to be distinguished from experimental noise.</li>
+<li>There must exist a protocol executable on current or near-term hardware—for example, a distillation of H- or F-states in which coherent error is measured.</li>
+</ol>
+<p>Candidate directions to investigate, none of which have yet been derived:</p>
+<ul>
+<li>whether projection with the octahedral function yields a different suppression of coherent error than standard magic state distillation,</li>
+<li>whether correlations between entangled qubits deviate from Bell or Tsirelson bounds,</li>
+<li>whether a geometric phase associated with the toroidal structure can be measured interferometrically.</li>
+</ul>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> The concrete signature, stating its expected value in standard quantum mechanics and its expected value in this framework.</div>
+<div class="box-g"><span class="gap">FORMULA MISSING</span> An estimate of the required precision and number of measurements.</div>
+
+<h3>8. Open questions</h3>
+<ol>
+<li>Is the octahedral function an active mechanism that reduces spread, or merely a tool for recognizing Clifford equivalence?</li>
+<li>How should mixed states and incoherent noise be described when the Riemann sphere covers only pure states?</li>
+<li>What is the precise mathematical bridge from the qubit coordinate <i>z</i> to a twistor?</li>
+<li>Is the toroidal structure a new physical claim, or a reformulation of known light-ray geometry?</li>
+<li>What holds a microscopic wormhole "open," and how could that be measured?</li>
+<li>What observable signature distinguishes this framework from standard quantum mechanics?</li>
+<li>How does Klein's <i>j</i>-invariant relate to the octahedral function within this framework?</li>
+<li>Can the framework be formulated so that it reduces to known magic state distillation when the twistor and wormhole components are removed? If so, that indicates the new components must carry the testable difference.</li>
+</ol>
+
+<h3>Sources touching parts of the framework</h3>
+<ul>
+<li>Simon Burton and Hussain Anwar, <em>Meromorphic Quantum Computing</em>, arXiv:2605.06251 (2026). The Riemann sphere, Klein's octahedral function, and coherent magic state distillation.</li>
+<li>Alfredo Guevara and Yangrui Hu, <em>Celestial Quantum Error Correction I: Qubits from Noncommutative Klein Space</em>, arXiv:2312.16298 (2023). Quantum error correction embedded in twistor space.</li>
+<li>Alfredo Guevara and Yangrui Hu, <em>Celestial Quantum Error Correction II: From Qudits to Celestial CFT</em>, arXiv:2412.19653 (2024).</li>
+<li>Jonathan Conrad, <em>Geometric aspects of fault tolerance</em>, arXiv:2610.35513 (2026). GKP codes and magic states associated with the octahedral curve.</li>
+<li>Felix Klein, <em>Lectures on the Icosahedron and the Solution of Equations of the Fifth Degree</em> (1884/1888).</li>
+</ul>
+
+<h2 class="part">Part II. Formulas for the Twistor-Based Quantum Error Correction Draft</h2>
+<p class="meta">Conceptual mathematics. Formulas marked <span class="std">STANDARD</span> are established expressions from the literature on quantum information, stabilizer codes, and twistor theory. Formulas marked <span class="hyp">HYPOTHESIS</span> are unestablished bridges in this framework; they are written as proposals for what needs to be defined, not as derived results.</p>
+
+<h3>1. Bloch sphere, Riemann sphere, state vector, and purity</h3>
+<p><span class="std">STANDARD</span> A general single-qubit state is the density operator</p>
+<p class="eq">ρ = <span class="frac"><span class="num">1</span><span>2</span></span> ( <i>I</i> + <i>r⃗</i> · <i>σ⃗</i> ) ,    <i>r⃗</i> = (<i>r</i><sub>x</sub>, <i>r</i><sub>y</sub>, <i>r</i><sub>z</sub>) ,    |<i>r⃗</i>| ≤ 1 .</p>
+<p>The Bloch vector <i>r⃗</i> lies on the Bloch sphere when |<i>r⃗</i>| = 1 (pure state) and inside the ball when |<i>r⃗</i>| &lt; 1 (mixed state).</p>
+<p><span class="std">STANDARD</span> A pure state can be written</p>
+<p class="eq">|ψ⟩ = cos(<span class="frac"><span class="num">θ</span><span>2</span></span>) |0⟩ + <i>e</i><sup><i>i</i>φ</sup> sin(<span class="frac"><span class="num">θ</span><span>2</span></span>) |1⟩ .</p>
+<p><span class="std">STANDARD</span> Stereographic projection yields the coordinate on the Riemann sphere <i>Ĉ</i> = <i>C</i> ∪ {∞}:</p>
+<p class="eq"><i>z</i> = <span class="frac"><span class="num">β</span><span>α</span></span> = <i>e</i><sup><i>i</i>φ</sup> tan(<span class="frac"><span class="num">θ</span><span>2</span></span>) ,    |ψ⟩ = α|0⟩ + β|1⟩ .</p>
+<p><span class="std">STANDARD</span> The purity is</p>
+<p class="eq">γ = Tr(ρ<sup>2</sup>) = <span class="frac"><span class="num">1</span><span>2</span></span> ( 1 + |<i>r⃗</i>|<sup>2</sup> ) .</p>
+<p>For a pure state, γ = 1. For the maximally mixed state ρ = <i>I</i>/2, γ = 1/2. The Riemann sphere describes only pure states, i.e., the surface |<i>r⃗</i>| = 1.</p>
+
+<h3>2. Magic states H and F and their density operators</h3>
+<p><span class="std">STANDARD</span> The H-state is the +1 eigenstate of the Hadamard gate <i>H</i> = (<i>X</i> + <i>Z</i>)/√2:</p>
+<p class="eq">|<i>H</i>⟩ = cos(<span class="frac"><span class="num">π</span><span>8</span></span>) |0⟩ + sin(<span class="frac"><span class="num">π</span><span>8</span></span>) |1⟩ ,</p>
+<p class="eq">ρ<sub><i>H</i></sub> = |<i>H</i>⟩⟨<i>H</i>| = <span class="frac"><span class="num">1</span><span>2</span></span> ( <i>I</i> + <span class="frac"><span class="num"><i>X</i> + <i>Z</i></span><span>√2</span></span> ) .</p>
+<p>On the Bloch sphere it sits at the midpoint of an edge of the inscribed octahedron, with <i>r⃗</i> = (1, 0, 1)/√2. On the Riemann sphere it corresponds to <i>z</i> = tan(π/8) = √2 − 1 (where <i>E</i><sub>7</sub>(<i>z</i>) = 1), and all 12 H-states (the edge midpoints) are the roots of <i>z</i><sup>12</sup> − 33<i>z</i><sup>8</sup> − 33<i>z</i><sup>4</sup> + 1 = 0: <i>z</i> = ±(√2 − 1), ±(√2 + 1), ±<i>i</i>(√2 − 1), ±<i>i</i>(√2 + 1), and (±1 ± <i>i</i>)/√2.</p>
+<p><span class="std">STANDARD</span> The F-state is the +1 eigenstate of (<i>X</i> + <i>Y</i> + <i>Z</i>)/√3:</p>
+<p class="eq">ρ<sub><i>F</i></sub> = |<i>F</i>⟩⟨<i>F</i>| = <span class="frac"><span class="num">1</span><span>2</span></span> ( <i>I</i> + <span class="frac"><span class="num"><i>X</i> + <i>Y</i> + <i>Z</i></span><span>√3</span></span> ) .</p>
+<p>It sits at the midpoint of a face of the octahedron, with <i>r⃗</i> = (1, 1, 1)/√3. The eight F-directions correspond to the roots of</p>
+<p class="eq"><i>z</i><sup>8</sup> + 14<i>z</i><sup>4</sup> + 1 = 0 .</p>
+<p class="note">The T-state is a different magic state from the H-state. Both are non-stabilizer resources, but they do not lie at the same point: |T⟩ = cos(β)|0⟩ + <i>e</i><sup><i>i</i>π/4</sup> sin(β)|1⟩ with cos(2β) = 1/√3. H- and T-protocols must therefore not be mixed without a Clifford correction.</p>
+
+<h3>3. Depolarizing noise channel with error rate</h3>
+<p><span class="std">STANDARD</span> The single-qubit depolarizing channel with error probability <i>p</i> is</p>
+<p class="eq"><span class="cal">E</span><sub>p</sub>(ρ) = (1 − <i>p</i>) ρ + <span class="frac"><span class="num"><i>p</i></span><span>3</span></span> ( <i>X</i>ρ<i>X</i> + <i>Y</i>ρ<i>Y</i> + <i>Z</i>ρ<i>Z</i> ) .</p>
+<p>Equivalently, it can be written as a mixture with the maximally mixed state:</p>
+<p class="eq"><span class="cal">E</span><sub>p</sub>(ρ) = (1 − <span class="frac"><span class="num">4<i>p</i></span><span>3</span></span>) ρ + <span class="frac"><span class="num">4<i>p</i></span><span>3</span></span> · <span class="frac"><span class="num"><i>I</i></span><span>2</span></span> .</p>
+<p>The channel shrinks the Bloch vector: <i>r⃗</i> ↦ (1 − 4<i>p</i>/3) <i>r⃗</i>. It represents incoherent noise, moving the state into the interior of the ball, and cannot be described by a single point on the Riemann sphere.</p>
+<p><span class="std">STANDARD</span> A noisy magic state is often written as a mixture along the magic axis. For an H-state with error rate <i>p</i>:</p>
+<p class="eq">ρ = (1 − <i>p</i>) |<i>H</i>⟩⟨<i>H</i>| + <i>p</i> |<i>H</i><sub>⊥</sub>⟩⟨<i>H</i><sub>⊥</sub>| ,</p>
+<p>where |<i>H</i><sub>⊥</sub>⟩ is the orthogonal −1 eigenstate of Hadamard. After Clifford twirling, general noise on a magic state can be brought into this form.</p>
+<p><span class="std">STANDARD</span> A coherent error, by contrast, is a unitary over-rotation, such as</p>
+<p class="eq">|ψ⟩ ↦ <i>e</i><sup>−<i>i</i>ε<i>n̂</i>·<i>σ⃗</i>/2</sup> |ψ⟩ ,</p>
+<p>which moves the point along the surface of the Riemann sphere.</p>
+
+<h3>4. Klein's <i>j</i>-function and the octahedral function as symmetry projection</h3>
+<p><span class="std">STANDARD</span> Klein's modular <i>j</i>-invariant for an elliptic curve with modulus τ in the upper half-plane is</p>
+<p class="eq"><i>j</i>(τ) = 1728 <span class="frac"><span class="num"><i>E</i><sub>4</sub>(τ)<sup>3</sup></span><span><i>E</i><sub>4</sub>(τ)<sup>3</sup> − <i>E</i><sub>6</sub>(τ)<sup>2</sup></span></span> = 1728 <span class="frac"><span class="num"><i>g</i><sub>2</sub><sup>3</sup></span><span><i>g</i><sub>2</sub><sup>3</sup> − 27 <i>g</i><sub>3</sub><sup>2</sup></span></span> .</p>
+<p><span class="std">STANDARD</span> Klein's octahedral function on the Riemann sphere is</p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>z</i>) = <span class="frac"><span class="num">108 <i>z</i><sup>4</sup> (<i>z</i><sup>4</sup> − 1)<sup>4</sup></span><span>(<i>z</i><sup>8</sup> + 14<i>z</i><sup>4</sup> + 1)<sup>3</sup></span></span> .</p>
+<p><span class="std">STANDARD</span> <i>E</i><sub>7</sub>(<i>z</i>) is invariant under the projective single-qubit Clifford rotations (formally proved in Lean for the generators <i>X</i>, <i>S</i>, and <i>H</i>). The full equivalence—that two points <i>w</i> and <i>z</i> lie in the same Clifford orbit if and only if <i>E</i><sub>7</sub>(<i>w</i>) = <i>E</i><sub>7</sub>(<i>z</i>)—has been checked numerically for a generic point (24-element group, 24-point orbit, and all 24 roots of <i>E</i><sub>7</sub>(<i>z</i>) = <i>c</i> lying in the orbit), rather than formally proved for all points in the Lean file. This is used in Burton and Anwar, <i>Meromorphic Quantum Computing</i> (2026), to determine whether a distillation map <i>f</i> distills up to a Clifford correction:</p>
+<p class="eq"><i>E</i><sub>7</sub>(<i>f</i>(<i>z</i>)) − <i>E</i><sub>7</sub>(<i>z</i>) = 0 .</p>
+<p><span class="std">STANDARD</span> The group average, or twirling, over a finite group <i>G</i> of unitary operators is the projection</p>
+<p class="eq"><span class="cal">P</span><sub><i>G</i></sub>(ρ) = <span class="frac"><span class="num">1</span><span>|<i>G</i>|</span></span> ∑<sub><i>g</i> ∈ <i>G</i></sub> <i>U</i><sub><i>g</i></sub> ρ <i>U</i><sub><i>g</i></sub><sup>†</sup> .</p>
+<p>Clifford twirling is this average when <i>G</i> is the Clifford group. It removes coherences between distinct Pauli components and converts the noise into a mixture of Pauli errors.</p>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> That <i>j</i>(τ) and <i>E</i><sub>7</sub>(<i>z</i>) are the same symmetry projection is not established. <i>j</i> is invariant under the modular group SL(2, ℤ) on the moduli space of elliptic curves, whereas <i>E</i><sub>7</sub> is invariant under the octahedral group on the Riemann sphere. A bridge between them—such as a map τ ↦ <i>z</i>(τ)—must be defined before they can be used interchangeably.</div>
+<p><span class="std">STANDARD</span> E<sub>7</sub> symmetry in quantum information is established, but it pertains to the exceptional Lie group E<sub>7</sub>, not Klein's octahedral function <i>E</i><sub>7</sub>(<i>z</i>). Duff and Ferrara, <i>E7 and the tripartite entanglement of seven qubits</i> (2006; published in Phys. Rev. D 76, 025018, 2007), propose that a specific tripartite entanglement of seven qubits, encoded in the Fano plane, is described by E<sub>7</sub>(ℂ), with Cartan's quartic E<sub>7</sub> invariant measuring the entanglement.</p>
+<p class="note">That paper does not state that E<sub>7</sub> acts on the two-qubit state space, nor does it mention the Clifford group. That formulation is therefore not listed as established here.</p>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> That an E<sub>7</sub> projection actually folds and reduces the spread of a noisy ensemble has neither been shown nor established. What is established for the octahedral function is that <i>E</i><sub>7</sub>(<i>z</i>) recognizes single-qubit Clifford equivalence.</div>
+
+<h3>5. Twistor coordinates and the twistor equation</h3>
+<p><span class="std">STANDARD</span> A twistor is written in terms of two Weyl spinors:</p>
+<p class="eq"><i>Z</i><sup>α</sup> = ( ω<sup><i>A</i></sup> , π<sub><i>A</i>′</sub> ) ,    α = 0, 1, 2, 3 .</p>
+<p><span class="std">STANDARD</span> The incidence relation between a spacetime point <i>x</i><sup><i>AA</i>′</sup> and a twistor is</p>
+<p class="eq">ω<sup><i>A</i></sup> = <i>i</i> <i>x</i><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub> .</p>
+<p><span class="std">STANDARD</span> The twistor equation for a spinor field ω<sup><i>A</i></sup> is</p>
+<p class="eq">∇<sub><i>A</i>′(<i>A</i></sub> ω<sub><i>B</i>)</sub> = 0 .</p>
+<p>Its solutions in flat spacetime are ω<sup><i>A</i></sup> = Ω<sup><i>A</i></sup> − <i>i</i> <i>x</i><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub>, where Ω<sup><i>A</i></sup> and π<sub><i>A</i>′</sub> are constant spinors. The directions of a light ray through a point correspond to a Riemann sphere.</p>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> <strong>Gap 1.</strong> There is no established identification of the qubit coordinate <i>z</i> = β/α with a twistor <i>Z</i><sup>α</sup>. Such an identification must be defined and justified.</div>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> <strong>Gap 2.</strong> The map <i>z</i> ↦ <i>Z</i><sup>α</sup>(<i>z</i>) is a proposal that must be defined and justified; it is not established mathematics.</div>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> <strong>Gap 3.</strong> What the spacetime point <i>x</i> means when the object is a qubit must be explained; it is not determined by twistor formalism alone.</div>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> <strong>Distinction.</strong> Guevara and Hu (2023) embed quantum error-correcting codes into the twistor incidence relation. Their work concerns celestial holography, not magic state distillation, and does not resolve the three gaps above.</div>
+
+<h3>6. Stabilizer formalism with Pauli operators</h3>
+<p><span class="std">STANDARD</span> The single-qubit Pauli operators are</p>
+<p class="eq">
+<i>I</i> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>1</span></span> ,  
+<i>X</i> = <span class="mat"><span>0</span><span>1</span><span>1</span><span>0</span></span> ,  
+<i>Y</i> = <span class="mat"><span>0</span><span>−<i>i</i></span><span><i>i</i></span><span>0</span></span> ,  
+<i>Z</i> = <span class="mat"><span>1</span><span>0</span><span>0</span><span>−1</span></span> .
+</p>
+<p>They satisfy <i>X</i><sup>2</sup> = <i>Y</i><sup>2</sup> = <i>Z</i><sup>2</sup> = <i>I</i>, together with <i>XY</i> = <i>iZ</i> and cyclic permutations. The <i>n</i>-qubit Pauli group is</p>
+<p class="eq"><span class="cal">P</span><sub><i>n</i></sub> = { <i>i</i><sup><i>k</i></sup> <i>P</i><sub>1</sub> ⊗ ⋯ ⊗ <i>P</i><sub><i>n</i></sub> : <i>k</i> ∈ {0, 1, 2, 3}, <i>P</i><sub><i>j</i></sub> ∈ {<i>I</i>, <i>X</i>, <i>Y</i>, <i>Z</i>} } .</p>
+<p><span class="std">STANDARD</span> A stabilizer code is defined by an abelian subgroup <span class="cal">S</span> ⊂ <span class="cal">P</span><sub><i>n</i></sub> with −<i>I</i> ∉ <span class="cal">S</span>. The code space is</p>
+<p class="eq"><span class="cal">C</span> = { |ψ⟩ : <i>g</i>|ψ⟩ = |ψ⟩ for all <i>g</i> ∈ <span class="cal">S</span> } .</p>
+<p>If <span class="cal">S</span> has <i>n</i> − <i>k</i> independent generators, <span class="cal">C</span> encodes <i>k</i> logical qubits. The distance <i>d</i> is the minimum weight of a non-trivial logical operator. The code is denoted [[<i>n</i>, <i>k</i>, <i>d</i>]].</p>
+<p><span class="std">STANDARD</span> The syndrome of an error <i>E</i> consists of the commutation signs with the generators <i>g</i><sub><i>i</i></sub>:</p>
+<p class="eq"><i>g</i><sub><i>i</i></sub> <i>E</i> = (−1)<sup><i>s</i><sub><i>i</i></sub></sup> <i>E</i> <i>g</i><sub><i>i</i></sub> ,    <i>s</i><sub><i>i</i></sub> ∈ {0, 1} .</p>
+
+<h3>7. Distillation circuit for the H-state</h3>
+<p><span class="std">STANDARD</span> The standard protocol for H-states is the Bravyi–Kitaev 15-to-1 protocol, based on the punctured Reed–Muller code [[15, 1, 3]]. It takes 15 noisy copies and outputs one purer copy when the syndrome is trivial.</p>
+<p>The circuit, in standard form:</p>
+<ol>
+<li>Prepare 15 noisy H-states.</li>
+<li>Apply the decoding circuit of the [[15, 1, 3]] code. This code admits a transversal Hadamard gate, which is why it distills H-states.</li>
+<li>Measure the 14 stabilizers, or equivalently the 14 ancilla qubits after decoding.</li>
+<li>Keep the logical output only if all syndrome bits are 0; otherwise discard and restart.</li>
+</ol>
+<p><span class="std">STANDARD</span> The five-qubit code [[5, 1, 3]] is used in the Bravyi–Kitaev 5-to-1 protocol, but it distills T-states rather than H-states. Its output error is</p>
+<p class="eq"><i>p</i><sub>out</sub> = <span class="frac"><span class="num"><i>t</i><sup>5</sup> + 5<i>t</i><sup>2</sup></span><span>1 + 5<i>t</i><sup>2</sup> + 5<i>t</i><sup>3</sup> + <i>t</i><sup>5</sup></span></span> ,    <i>t</i> = <span class="frac"><span class="num"><i>p</i></span><span>1 − <i>p</i></span></span> ,</p>
+<p>for <i>p</i> below the threshold <span class="frac"><span class="num">1</span><span>2</span></span>(1 − √(3/7)) ≈ 0.1727. For small <i>p</i>, this is approximately 5<i>p</i><sup>2</sup>.</p>
+<p class="note">There also exists a 5-to-1 protocol for logical magic states in color codes, demonstrated experimentally, but it is distinct from the five-qubit protocol for T-states. For H-states at the physical level, 15-to-1 is the established protocol.</p>
+
+<h3>8. Error rate before and after distillation</h3>
+<p><span class="std">STANDARD</span> For the 15-to-1 protocol for H-states, with input error <i>p</i> in the mixture ρ = (1 − <i>p</i>)|<i>H</i>⟩⟨<i>H</i>| + <i>p</i>|<i>H</i><sub>⊥</sub>⟩⟨<i>H</i><sub>⊥</sub>|:</p>
+<p class="eq"><i>p</i><sub>out</sub> = <span class="frac"><span class="num">1 − 15(1 − 2<i>p</i>)<sup>7</sup> + 15(1 − 2<i>p</i>)<sup>8</sup> − (1 − 2<i>p</i>)<sup>15</sup></span><span>2 ( 1 + 15(1 − 2<i>p</i>)<sup>8</sup> )</span></span> .</p>
+<p>To leading order for small <i>p</i>:</p>
+<p class="eq"><i>p</i><sub>out</sub> ≈ 35 <i>p</i><sup>3</sup> .</p>
+<p>The acceptance probability per round is, to leading order, 1 − 15<i>p</i>. Distillation works only below the threshold <i>p</i> ≈ 0.1415 (where <i>p</i><sub>out</sub> = <i>p</i>): above this threshold, <i>p</i><sub>out</sub> is no longer smaller than <i>p</i>.</p>
+<table>
+<tr><th>Input error <i>p</i></th><th>Exact <i>p</i><sub>out</sub> (rational formula)</th><th>Leading order 35<i>p</i><sup>3</sup></th><th>Protocol</th></tr>
+<tr><td>0.10</td><td>≈ 0.0477</td><td>0.035</td><td>15-to-1, H-state</td></tr>
+<tr><td>0.01</td><td>≈ 3.61 × 10<sup>−5</sup></td><td>3.5 × 10<sup>−5</sup></td><td>15-to-1, H-state</td></tr>
+<tr><td>0.001</td><td>≈ 3.51 × 10<sup>−8</sup></td><td>3.5 × 10<sup>−8</sup></td><td>15-to-1, H-state</td></tr>
+</table>
+<p class="note">At <i>p</i> = 0.10, the exact rational formula gives <i>p</i><sub>out</sub> ≈ 0.0477 (more precisely 0.04773), not 0.035; the approximation 35<i>p</i><sup>3</sup> is valid only at leading order for small <i>p</i> (numerically, <i>p</i><sub>out</sub>/<i>p</i><sup>3</sup> → 35 as <i>p</i> → 0).</p>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> A distillation rate that also depends on twistor geometry, the octahedral projection, or microscopic wormholes is not established. If the framework is to deviate from standard quantum mechanics, it must yield a different <i>p</i><sub>out</sub> from 35<i>p</i><sup>3</sup> for 15-to-1—or another observable signature—and the difference must be measurable.</div>
+
+<h3>What remains open</h3>
+<ul>
+<li>A defined map from the qubit coordinate <i>z</i> to a twistor.</li>
+<li>A defined connection between Klein's <i>j</i>-invariant and the octahedral function <i>E</i><sub>7</sub>.</li>
+<li>A proof or counterexample showing whether the octahedral projection reduces spread beyond standard Clifford twirling and distillation.</li>
+<li>A testable signature in which <i>p</i><sub>out</sub> or a correlation deviates from the standard formulas above.</li>
+</ul>
+<p class="src"><strong>Sources for the standard formulas:</strong> Bravyi and Kitaev, magic state distillation (2005); Reichardt, <i>Improved magic states distillation for quantum universality</i>, quant-ph/0411036; Burton and Anwar, <i>Meromorphic Quantum Computing</i>, arXiv:2605.06251; Guevara and Hu, <i>Celestial Quantum Error Correction I</i>, arXiv:2312.16298; Penrose, twistor equation and incidence relation.</p>
+
+<h2 class="part">Part III. Mapping from the Qubit Coordinate <i>z</i> = β/α to a Twistor</h2>
+<p class="meta">Labels: <span class="std">STANDARD</span> denotes established mathematics. <span class="def">DEFINITION</span> denotes a choice within this framework. <span class="hyp">HYPOTHESIS</span> denotes an unestablished claim. A definition can be mathematically well-defined without being an established physical identification.</p>
+
+<h3>1. The qubit state and the coordinate <i>z</i> = β/α</h3>
+<p><span class="std">STANDARD</span> A pure qubit state is written</p>
+<p class="eq">|ψ⟩ = α|0⟩ + β|1⟩ ,    |α|<sup>2</sup> + |β|<sup>2</sup> = 1 .</p>
+<p>Global phase does not change the state. The space of pure qubit states is therefore the complex projective line <i>CP</i><sup>1</sup>. When α ≠ 0, the ratio</p>
+<p class="eq"><i>z</i> = <span class="frac"><span class="num">β</span><span>α</span></span> ∈ <i>Ĉ</i> = <i>C</i> ∪ {∞}</p>
+<p>is a coordinate on this space. The state |1⟩ corresponds to <i>z</i> = ∞. The pair (α, β) is a homogeneous coordinate: (α, β) and (λα, λβ) yield the same <i>z</i> for any λ ≠ 0.</p>
+
+<h3>2. Bloch sphere, Riemann sphere, and stereographic projection</h3>
+<p><span class="std">STANDARD</span> The Bloch vector of a pure state is</p>
+<p class="eq"><i>r</i><sub>x</sub> = 2 Re(ᾱ β) ,   <i>r</i><sub>y</sub> = 2 Im(ᾱ β) ,   <i>r</i><sub>z</sub> = |α|<sup>2</sup> − |β|<sup>2</sup> .</p>
+<p>It lies on the unit sphere. Stereographic projection from the south pole <i>r</i><sub>z</sub> = −1 onto the equatorial plane gives</p>
+<p class="eq"><span class="frac"><span class="num"><i>r</i><sub>x</sub> + <i>i</i> <i>r</i><sub>y</sub></span><span>1 + <i>r</i><sub>z</sub></span></span> = <span class="frac"><span class="num">β</span><span>α</span></span> = <i>z</i> .</p>
+<p>Verification with α = cos(θ/2) and β = <i>e</i><sup><i>i</i>φ</sup> sin(θ/2): then <i>r</i><sub>x</sub> + <i>i</i> <i>r</i><sub>y</sub> = sin θ <i>e</i><sup><i>i</i>φ</sup> and 1 + <i>r</i><sub>z</sub> = 1 + cos θ, so the quotient is <i>e</i><sup><i>i</i>φ</sup> tan(θ/2) = β/α. Projection from the north pole instead gives α/β = 1/<i>z</i>. Here we use projection from the south pole.</p>
+<p>Thus the Bloch sphere, <i>CP</i><sup>1</sup>, and the Riemann sphere <i>Ĉ</i> are the same space, written in different coordinates.</p>
+
+<h3>3. Twistor space <i>CP</i><sup>3</sup></h3>
+<p><span class="std">STANDARD</span> A twistor is a pair of Weyl spinors,</p>
+<p class="eq"><i>Z</i><sup>α</sup> = ( ω<sup><i>A</i></sup> , π<sub><i>A</i>′</sub> ) ,    α = 0, 1, 2, 3 .</p>
+<p>Projective twistor space is <i>CP</i><sup>3</sup>: twistors differing by a nonzero complex scalar represent the same point. The incidence relation between a spacetime point <i>x</i><sup><i>AA</i>′</sup> and a twistor is</p>
+<p class="eq">ω<sup><i>A</i></sup> = <i>i</i> <i>x</i><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub> .</p>
+<p>For a fixed spacetime point <i>x</i><sub>0</sub>, π<sub><i>A</i>′</sub> is free up to scale, while ω is determined by π. The set of projective twistors incident with <i>x</i><sub>0</sub> is therefore a projective line—a copy of <i>CP</i><sup>1</sup>. This line is the Riemann sphere of null directions through <i>x</i><sub>0</sub>.</p>
+<p>In what follows, the twistor is also written as the pair (<i>Z</i>, <i>W</i>), where <i>Z</i> stands for ω<sup><i>A</i></sup> and <i>W</i> for π<sub><i>A</i>′</sub>; this is merely a change of notation.</p>
+
+<h3>4. Definition of the map</h3>
+<div class="box-d"><span class="def">DEFINITION</span> Choose a fixed reference point <i>x</i><sub>0</sub> in spacetime. Set the qubit spinor to π<sub><i>A</i>′</sub> = (α, β). Define</div>
+<p class="eq">Φ<sub><i>x</i><sub>0</sub></sub>(α, β) = [ <i>i</i> <i>x</i><sub>0</sub><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub> ,   π<sub><i>A</i>′</sub> ] ∈ <i>CP</i><sup>3</sup> ,    π<sub><i>A</i>′</sub> = (α, β) .</p>
+<p>When α ≠ 0, the same map can be written in terms of <i>z</i> = β/α:</p>
+<p class="eq">Φ<sub><i>x</i><sub>0</sub></sub>(<i>z</i>) = [ <i>i</i> <i>x</i><sub>0</sub><sup><i>AA</i>′</sup> (1, <i>z</i>) ,   (1, <i>z</i>) ] .</p>
+<p>The map is well-defined on <i>CP</i><sup>1</sup> because a common scaling of α and β scales the entire twistor and gives the same point in <i>CP</i><sup>3</sup>. It is injective: distinct ratios β/α give distinct π up to scale, and hence distinct twistors on the line.</p>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> That this map is the correct physical identification of a qubit with a twistor is not established; it is a proposal. Other embeddings of <i>CP</i><sup>1</sup> into <i>CP</i><sup>3</sup> exist, and the choice of <i>x</i><sub>0</sub> is not fixed by the qubit state alone.</div>
+
+<h3>5. The twist sector</h3>
+<div class="box-d"><span class="def">DEFINITION</span> The twist sector of the reference point <i>x</i><sub>0</sub> is the incidence line</div>
+<p class="eq">L(<i>x</i><sub>0</sub>) = { [<i>Z</i><sup>α</sup>] ∈ <i>CP</i><sup>3</sup>  |  ω<sup><i>A</i></sup> = <i>i</i> <i>x</i><sub>0</sub><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub> } .</p>
+<p><span class="std">STANDARD</span> As a projective line, L(<i>x</i><sub>0</sub>) is isomorphic to <i>CP</i><sup>1</sup>, and hence to the Riemann sphere. The coordinate on the line can be taken as the ratio of the two components of π<sub><i>A</i>′</sub>.</p>
+<p><span class="def">DEFINITION</span> The image of Φ<sub><i>x</i><sub>0</sub></sub> is the entire twist sector L(<i>x</i><sub>0</sub>). Under this definition, the qubit coordinate <i>z</i> corresponds to a single point in the twist sector, and stereographic projection identifies this point with the point <i>z</i> on the Riemann sphere.</p>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> The term "twist sector" is not established terminology in quantum information; here it denotes the incidence line of a single spacetime point. What <i>x</i><sub>0</sub> means when the object is a qubit rather than a spacetime point is not explained by twistor formalism. Until justified, <i>x</i><sub>0</sub> is a chosen reference point, not an observable property of the qubit.</div>
+
+<h3>6. Clifford operations in the twistor picture</h3>
+<p><span class="std">STANDARD</span> The single-qubit Clifford gates act on the spinor (α, β) as 2 × 2 matrices up to phase. On the coordinate <i>z</i> = β/α, they become Möbius transformations:</p>
+<p class="eq"><i>X</i> :   <i>z</i> ↦ <span class="frac"><span class="num">1</span><span><i>z</i></span></span> ,     <i>S</i> :   <i>z</i> ↦ <i>i</i> <i>z</i> ,     <i>H</i> :   <i>z</i> ↦ <span class="frac"><span class="num">1 − <i>z</i></span><span>1 + <i>z</i></span></span> .</p>
+<p>Justification: <i>X</i> swaps α and β; <i>S</i> sends β to <i>i</i>β while leaving α fixed; Hadamard sends (α, β) to ((α + β)/√2, (α − β)/√2), so the new ratio is (α − β)/(α + β) = (1 − <i>z</i>)/(1 + <i>z</i>). Together, up to phase, these three generate the octahedral group of rotations of the Bloch sphere, of order 24.</p>
+<p><span class="def">DEFINITION</span> Let a Clifford gate act on π while keeping <i>x</i><sub>0</sub> fixed. Then</p>
+<p class="eq">π′ = <i>U</i> π ,    ω′<sup><i>A</i></sup> = <i>i</i> <i>x</i><sub>0</sub><sup><i>AA</i>′</sup> π′<sub><i>A</i>′</sub> .</p>
+<p>The new twistor remains in L(<i>x</i><sub>0</sub>) because the incidence relation with the same <i>x</i><sub>0</sub> is reused. On the line coordinate, the gate acts as the exact same Möbius transformation as on the Riemann sphere.</p>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> Holding <i>x</i><sub>0</sub> fixed under a Clifford operation is a choice. A Lorentz transformation would move the spacetime point and thus the twist sector. It has not been shown that the Clifford action on the twist sector yields any error suppression beyond its ordinary action on the Riemann sphere.</div>
+
+<h3>7. Claims, assumptions, and proofs</h3>
+<p><strong>Claim A (standard).</strong> Assumptions: |ψ⟩ = α|0⟩ + β|1⟩ is pure and normalized, and stereographic projection is taken from the south pole. Then the Bloch sphere, <i>CP</i><sup>1</sup>, and the Riemann sphere are the same space, and <i>z</i> = β/α is the stereographic coordinate.</p>
+<p><em>Proof.</em> The Bloch vector has unit length for a pure normalized state. Substituting α = cos(θ/2) and β = <i>e</i><sup><i>i</i>φ</sup> sin(θ/2) into (<i>r</i><sub>x</sub> + <i>i</i> <i>r</i><sub>y</sub>)/(1 + <i>r</i><sub>z</sub>) gives β/α, as shown in Section 2. Global phase cancels in the ratio. ∎</p>
+<p><strong>Claim B (standard).</strong> Assumption: <i>x</i><sub>0</sub> is a fixed spacetime point. Then the twist sector L(<i>x</i><sub>0</sub>) is a projective line in <i>CP</i><sup>3</sup>, isomorphic to <i>CP</i><sup>1</sup>.</p>
+<p><em>Proof.</em> The incidence relation determines ω uniquely from π. The projective freedom in π is one complex coordinate up to scale, i.e., <i>CP</i><sup>1</sup>. ∎</p>
+<p><strong>Claim C (definition, not established physics).</strong> Assumptions: <i>x</i><sub>0</sub> is chosen, and π<sub><i>A</i>′</sub> is set equal to (α, β). Then Φ<sub><i>x</i><sub>0</sub></sub> is a well-defined, injective map from pure qubit states into the twist sector L(<i>x</i><sub>0</sub>), and it is bijective onto this sector.</p>
+<p><em>Proof.</em> Well-definedness follows from common scaling of (α, β) scaling the twistor. Injectivity follows from π uniquely determining the point on the line. Surjectivity follows from every π giving a point on the line and every such π being readable as a qubit spinor up to scale. ∎</p>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> Claim C shows that the map is mathematically well-defined once the definitions are chosen. It does not show that nature identifies a qubit with this twistor, nor does it state what <i>x</i><sub>0</sub> is for a qubit.</div>
+<p><strong>Claim D (standard on the Riemann sphere, defined in the twistor picture).</strong> Assumptions: the Clifford gate acts on π, and <i>x</i><sub>0</sub> is held fixed. Then it maps the twist sector onto itself, and its action on the line coordinate is the same Möbius transformation as the Clifford gate induces on the Riemann sphere.</p>
+<p><em>Proof.</em> ω′ is defined by incidence with the same <i>x</i><sub>0</sub>, so the image remains in L(<i>x</i><sub>0</sub>). The line coordinate is the ratio of the components of π, which transforms under <i>X</i>, <i>S</i>, and <i>H</i> as in Section 6. ∎</p>
+<div class="box-h"><span class="hyp">HYPOTHESIS</span> It does not follow from Claim D that a Clifford operation, or a projection built on octahedral symmetry, reduces the spread of a noisy ensemble more than standard Clifford twirling. Nor has it been shown that the twistor embedding changes the distillation rate.</div>
+
+<h3>8. What remains</h3>
+<ol>
+<li>A justification for the choice of reference point <i>x</i><sub>0</sub> when the object is a qubit.</li>
+<li>An argument for why the incidence embedding specifically, rather than another embedding of <i>CP</i><sup>1</sup> into <i>CP</i><sup>3</sup>, is the relevant one.</li>
+<li>A definition of how mixed states, which do not lie on the Riemann sphere, are to be represented in the twist sector.</li>
+<li>A proof or counterexample showing whether the image under Clifford operations or octahedral projection produces a measurable difference from standard quantum error correction.</li>
+</ol>
+<p class="src">Standard basis: stereographic projection between the Bloch sphere and the Riemann sphere; Penrose's twistor <i>Z</i><sup>α</sup> = (ω<sup><i>A</i></sup>, π<sub><i>A</i>′</sub>) and the incidence relation ω<sup><i>A</i></sup> = <i>i</i> <i>x</i><sup><i>AA</i>′</sup> π<sub><i>A</i>′</sub>; Möbius action of the single-qubit Clifford group on the Riemann sphere.</p>
+
+<h2 class="part">Part IV. Rotation on a Möbius Strip and Twistor-Based Quantum Error Correction</h2>
+<p class="meta">Labels: <span class="std">STANDARD</span> denotes established mathematics or physics. <span class="def">DEFINITION</span> denotes a choice in this note. <span class="hyp">HYPOTHESIS</span> denotes an unestablished claim.</p>
+<p><b>Main result.</b> One lap along the centerline of a Möbius strip reverses the transverse direction, and two laps restore it. This does not by itself yield an arbitrary phase gate or a new method for removing errors. The attractive fixed points relevant to error correction belong to distillation maps on the Riemann sphere; a rotation on the strip itself has no such attractive fixed points.</p>
+<p><span class="std">STANDARD</span> A <b>Möbius transformation</b> is a fractional linear map <i>z</i> ↦ (<i>az</i> + <i>b</i>)/(<i>cz</i> + <i>d</i>) of the Riemann sphere; this is how the Clifford gates act in the previous note. A <b>Möbius strip</b> is a non-orientable surface. The two are distinct mathematical objects. This note concerns the strip.</p>
+<div class="box-d"><span class="def">DEFINITION</span> Let the strip be
+<p class="eq"><i>M</i> = ( ℝ × [−1, 1] ) / ∼ ,    (<i>u</i>, <i>v</i>) ∼ (<i>u</i> + 2π, −<i>v</i>) .</p>
+Here <i>u</i> is the coordinate along the strip and <i>v</i> is the transverse coordinate. The centerline is <i>v</i> = 0. Translation along the strip is defined by <i>F</i><sub>δ</sub>[<i>u</i>, <i>v</i>] = [<i>u</i> + δ, <i>v</i>]. It is well-defined because it commutes with the identification.</div>
+
+<h3>1. What phase accumulates per lap?</h3>
+<p><span class="std">STANDARD</span> In the standard embedding, the transverse direction can be parameterized with the half-angle <i>u</i>/2:</p>
+<p class="eq">(<i>R</i> + <i>v</i> cos(<i>u</i>/2)) cos <i>u</i> ,   (<i>R</i> + <i>v</i> cos(<i>u</i>/2)) sin <i>u</i> ,   <i>v</i> sin(<i>u</i>/2) ,    <i>R</i> &gt; 1 .</p>
+<p>The cross-section rotates by π as <i>u</i> increases by 2π. If a real transverse component is parallel-transported with the flat connection, it acquires the factor −1 = <i>e</i><sup><i>i</i>π</sup> after one lap and +1 after two. After <i>n</i> laps, the factor is (−1)<sup><i>n</i></sup>.</p>
+<p><span class="std">STANDARD</span> A quantum state transported adiabatically around a closed loop can acquire a geometric phase in addition to the dynamical phase [Berry 1984]. For spin 1/2, the Berry phase is −Ω/2 for the state aligned with the field and +Ω/2 for the anti-aligned state, where Ω is the solid angle enclosed by the loop. Wang et al. (2022) measured Berry phases in optical Möbius microcavities. Earlier theoretical work predicted a phase of π, while they also observed variable phases smaller than π for elliptical polarization.</p>
+<div class="box-d"><span class="def">DEFINITION</span> To investigate a general phase, introduce an additional U(1) connection. Let one component of the qubit acquire the factor <i>e</i><sup><i>i</i>φ</sup> per lap while the other does not. The angle φ is then an extra parameter; the topology does not fix it.</div>
+<p><span class="hyp">HYPOTHESIS</span> That a qubit in this framework is actually transported along such a strip, and that the measured phase is tied to the twistor embedding Φ<sub><i>x</i><sub>0</sub></sub>, has not been demonstrated.</p>
+<p><span class="fail">What does not follow.</span> A common phase on the entire state vector is a global phase and does not change <i>z</i> = β/α. Only a relative phase between α and β moves the point on the Riemann sphere. Moreover, a path on the strip is not automatically a path on the Bloch sphere, so the solid angle Ω is not determined by the strip coordinate <i>u</i>.</p>
+
+<h3>2. One lap reverses the transverse direction</h3>
+<p><span class="std">STANDARD</span> Translating by one full lap gives <i>F</i><sub>2π</sub>[<i>u</i>, <i>v</i>] = [<i>u</i> + 2π, <i>v</i>] = [<i>u</i>, −<i>v</i>], and <i>F</i><sub>4π</sub> is the identity. A point on the centerline returns to itself, but a locally chosen orientation and normal vector are reversed. A boundary point does not return after one lap around the centerline; the boundary is a single circle winding twice around the centerline. The orientable double cover of the strip is a cylinder.</p>
+<p><span class="std">STANDARD</span> For a spinor, rotation about the <i>z</i>-axis is</p>
+<p class="eq"><i>U</i>(φ) = exp(−<i>i</i>φ σ<sub>z</sub>/2) = diag(<i>e</i><sup>−<i>i</i>φ/2</sup>, <i>e</i><sup><i>i</i>φ/2</sup>) ,    <i>U</i>(2π) = −<i>I</i> ,    <i>U</i>(4π) = <i>I</i> .</p>
+<p>This arises from the double cover SU(2) → SO(3). The sign flip was observed via neutron interferometry by Rauch et al. (1975). On the Riemann sphere the action is <i>z</i> ↦ <i>e</i><sup><i>i</i>φ</sup><i>z</i>, so after 2π, <i>z</i> is unchanged. Beugeling, Quelle, and Morais Smith (2014) use the orientable double cover as an analogy when defining spin on a Möbius band.</p>
+<p><span class="def">DEFINITION</span> As a possible qubit model, the sign flip in the transverse direction can be encoded linearly as the Pauli gate <i>Z</i> = diag(1, −1), which gives <i>z</i> ↦ −<i>z</i>, or as <i>X</i>, which swaps two channels and gives <i>z</i> ↦ 1/<i>z</i>. Both are choices.</p>
+<p><span class="hyp">HYPOTHESIS</span> That the physical qubit in the twistor framework follows one of these encodings requires separate justification.</p>
+<p><span class="fail">What does not follow.</span> Reflection on the strip reverses orientation. A 2π rotation of a spinor is an orientation-preserving rotation and yields only a global sign. The fact that both repeat after two laps does not make them the same phenomenon. The twist sector <i>L</i>(<i>x</i><sub>0</sub>) from Part III is a copy of <i>CP</i><sup>1</sup>, which is orientable, and is therefore not itself a Möbius strip.</p>
+
+<h3>3. Is this an angle-dependent phase gate outside the Clifford group?</h3>
+<p><span class="std">STANDARD</span> Define the phase gate <i>P</i>(φ) = diag(1, <i>e</i><sup><i>i</i>φ</sup>). It acts as <i>z</i> ↦ <i>e</i><sup><i>i</i>φ</sup><i>z</i>. Conjugating the Pauli operators gives</p>
+<p class="eq"><i>P</i>(φ) <i>Z</i> <i>P</i>(φ)<sup>†</sup> = <i>Z</i> ,    <i>P</i>(φ) <i>X</i> <i>P</i>(φ)<sup>†</sup> = cos φ <i>X</i> + sin φ <i>Y</i> .</p>
+<p>The right-hand side is a Pauli operator up to phase if and only if φ = <i>k</i>π/2 for an integer <i>k</i>, in which case <i>P</i>(φ) is a power of <i>S</i>. For all other angles, the gate lies outside the Clifford group. For example, <i>S</i> = <i>P</i>(π/2) is Clifford, whereas <i>T</i> = <i>P</i>(π/4) is not.</p>
+<p><span class="def">DEFINITION</span> Combine the sign flip with the extra phase from Section 1 into <i>Q</i>(φ) = diag(1, −<i>e</i><sup><i>i</i>φ</sup>) = <i>P</i>(φ + π). This is a chosen model for one lap.</p>
+<p><span class="std">STANDARD</span> In Part III, a gate is lifted to the twist sector by letting it act on π while keeping <i>x</i><sub>0</sub> fixed. Under the same lift, <i>Q</i>(φ) acts on the line coordinate identically to its action on the Riemann sphere. The twistor embedding produces no new gate.</p>
+<p><span class="hyp">HYPOTHESIS</span> For the strip to physically realize a continuously tunable non-Clifford gate requires a mechanism that sets φ. No such mechanism is constructed here.</p>
+<p><span class="fail">What does not follow.</span> Pure topological monodromy, encoded as <i>Z</i> or <i>X</i>, is a Clifford gate. An orientation-reversing map such as complex conjugation, <i>z</i> ↦ <i>z̄</i>, is antiholomorphic and cannot be a unitary phase gate. One and the same lap cannot therefore be described simultaneously as a reflection and as a phase gate without further structure.</p>
+
+<h3>4. Can coherent errors be modeled as such rotations?</h3>
+<p><span class="std">STANDARD</span> A coherent phase error is a unitary over-rotation, for example <i>E</i>(ε) = <i>P</i>(ε), which sends <i>z</i> to <i>e</i><sup><i>i</i>ε</sup><i>z</i>. After <i>n</i> identical errors, the angle is <i>n</i>ε. For |+⟩ = (|0⟩ + |1⟩)/√2, the infidelity is</p>
+<p class="eq">1 − |⟨+| <i>E</i>(ε) |+⟩|<sup>2</sup> = sin<sup>2</sup>(ε/2) ≈ ε<sup>2</sup>/4 .</p>
+<p>A pure state remains pure under such an error. Pauli twirling converts coherent errors into stochastic Pauli noise [Wallman and Emerson 2016].</p>
+<p><span class="std">STANDARD</span> Certain coherent errors can be canceled by an echo. Since <i>X</i> <i>P</i>(ε) <i>X</i> = <i>e</i><sup><i>i</i>ε</sup> <i>P</i>(−ε), we have</p>
+<p class="eq"><i>P</i>(ε) · <i>X</i> <i>P</i>(ε) <i>X</i> = <i>e</i><sup><i>i</i>ε</sup> <i>I</i> .</p>
+<p>Mac Loughlin and Sanchez (2026) propose a theoretical framework in which a Möbius boundary condition yields a similar cancellation of first-order coherent errors. They emphasize themselves that this requires specific symmetry and dynamical conditions and does not follow from non-orientability alone.</p>
+<div class="box-d"><span class="def">DEFINITION</span> Set the error angle ε equal to the extra relative phase φ accumulated by the qubit per lap. Then the same formula describes both.</div>
+<p><span class="hyp">HYPOTHESIS</span> That real coherent errors in this framework arise from transport on a Möbius strip is a hypothesis.</p>
+<p><span class="fail">What does not follow.</span> An echo removes only error components that change sign under the chosen inversion; an error about the same axis as the inversion is not canceled. If the error angle fluctuates randomly from run to run, the average state becomes mixed and cannot be described by a single point on the Riemann sphere.</p>
+
+<h3>5. Magic state distillation and the rotation angle</h3>
+<p><span class="std">STANDARD</span> Magic state distillation uses multiple noisy copies of a non-stabilizer state, Clifford operations, and measurements to produce fewer, purer copies [Bravyi and Kitaev 2005, preprint 2004]. What matters is how close the input state is to the target state and whether the noise lies below the protocol's threshold. Burton and Anwar (2026) describe coherent behavior in such circuits using meromorphic functions on the Riemann sphere.</p>
+<p><span class="std">STANDARD</span> The angle determines which state is prepared. For instance, <i>P</i>(φ)|+⟩ yields the state with <i>z</i> = <i>e</i><sup><i>i</i>φ</sup>. For φ = π/4, this is a <i>T</i>-type magic state. The deviation ε from π/4 can represent a coherent error in the input.</p>
+<p><span class="def">DEFINITION</span> One may define a family of input states |ψ(φ)⟩ = <i>P</i>(φ)|+⟩ and study how a fixed distillation protocol acts on them.</p>
+<p><span class="hyp">HYPOTHESIS</span> That the rotation angle on a Möbius strip can serve as a control parameter that improves distillation is not established. Testing this requires comparing output fidelity and success probability against the same protocol without the strip.</p>
+<p><span class="fail">What does not follow.</span> A unitary rotation of each copy preserves purity and distances between states; it therefore cannot purify a mixed state. No source was found showing that a lap on a Möbius strip replaces or improves magic state distillation.</p>
+
+<h3>6. Do the solutions lie in the fixed points of the rotation?</h3>
+<p><span class="std">STANDARD</span> The answer depends on which map is being considered.</p>
+<ul>
+<li><b>Translation along the strip.</b> <i>F</i><sub>δ</sub>[<i>u</i>, <i>v</i>] = [<i>u</i>, <i>v</i>] requires δ to be an integer multiple of 2π. If δ = 4π<i>k</i>, the map is the identity and all points are fixed. If δ = 2π + 4π<i>k</i>, then <i>v</i> = −<i>v</i>, so the fixed points are precisely the entire centerline <i>v</i> = 0. For all other δ, there are no fixed points. A rotation of a circle by an angle that is not an integer multiple of 2π has no fixed points.</li>
+<li><b>Phase gate on the Riemann sphere.</b> When <i>e</i><sup><i>i</i>φ</sup> ≠ 1, the map <i>z</i> ↦ <i>e</i><sup><i>i</i>φ</sup><i>z</i> has fixed points <i>z</i> = 0 and <i>z</i> = ∞, i.e., |0⟩ and |1⟩. On the equator |<i>z</i>| = 1 there are no fixed points. The derivative has unit modulus, so the fixed points are neutral: nearby states are neither attracted nor repelled.</li>
+<li><b>Clifford rotations.</b> In Burton and Anwar, the H- and F-states are fixed points of certain Clifford rotations, at the midpoints of the edges and faces of the octahedron respectively. These rotations are likewise isometries and do not attract nearby states.</li>
+<li><b>Distillation.</b> Burton and Anwar characterize distillation points as fixed points of a meromorphic decoder, <i>f</i>(<i>z</i>) = <i>z</i>, or up to a Clifford correction. A fixed point is attractive when |<i>f</i>′(<i>z</i>*)| &lt; 1. If <i>f</i>′(<i>z</i>*) = 0, small deviations are suppressed superlinearly. This is the precise sense in which solutions can "live" at fixed points.</li>
+</ul>
+<p><span class="def">DEFINITION</span> Within this framework, one can distinguish three maps: the translation <i>F</i><sub>δ</sub> on the strip, the phase gate <i>P</i>(φ) on <i>L</i>(<i>x</i><sub>0</sub>), and a distillation map <i>f</i>. Only the last is designed to reduce errors.</p>
+<p><span class="hyp">HYPOTHESIS</span> A weaker hypothesis is that a distillation map can be defined on a Möbius strip, with its attractive fixed points corresponding to corrected states. No such map is defined here.</p>
+<p><span class="fail">What does not follow.</span> The translation <i>F</i><sub>δ</sub> preserves |<i>v</i>| and shifts all points equally along the strip; it therefore has no attractive fixed points. The centerline is fixed under <i>F</i><sub>2π</sub>, but points off the centerline do not approach it under iteration. The fixed points of the phase gate are stabilizer states, not corrected magic states.</p>
+
+<h3>References</h3>
+<ol class="refs">
+<li>Michael V. Berry (1984). <a href="https://doi.org/10.1098/rspa.1984.0023">Quantal phase factors accompanying adiabatic changes</a>. Introduces the geometric phase for adiabatic transport around a closed loop.</li>
+<li>H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess, and U. Bonse (1975). <a href="https://doi.org/10.1016/0375-9601(75)90798-7">Verification of coherent spinor rotation of fermions</a>. Neutron interferometry demonstrating the sign flip of a spinor after a 2π rotation.</li>
+<li>Sergei Bravyi and Alexei Kitaev (2004; published 2005). <a href="https://arxiv.org/abs/quant-ph/0403025">Universal Quantum Computation with ideal Clifford gates and noisy ancillas</a>. Foundational paper on magic state distillation.</li>
+<li>H. Bombin and M. A. Martin-Delgado (2006). <a href="https://arxiv.org/abs/quant-ph/0605094">Homological Error Correction: Classical and Quantum Codes</a>. Shows, among other things, that their homological codes on non-orientable surfaces cannot be built from qudits of dimension greater than 2.</li>
+<li>Diego Julio Cirilo-Lombardo (2012). <a href="https://arxiv.org/abs/1204.5784">Quantum particle on a Mobius strip, coherent states and projection operators</a>. Constructs coherent states for a quantum particle on a Möbius strip and compares them with spin 1/2.</li>
+<li>Thiago Prudencio and Diego Julio Cirilo-Lombardo (2014). <a href="https://arxiv.org/abs/1402.0500">Entanglement And Non-Trivial Topologies</a>. Constructs coherent and entangled states on a torus, Möbius strip, and combinations thereof.</li>
+<li>W. Beugeling, A. Quelle, and C. Morais Smith (2014). <a href="https://arxiv.org/abs/1403.6998">Nontrivial topological states on a Möbius band</a>. Investigates topological states on a Möbius band and uses the double cover to discuss spin.</li>
+<li>AtMa P. O. Chan, Jeffrey C. Y. Teo, and Shinsei Ryu (2015). <a href="https://arxiv.org/abs/1509.03920">Topological Phases on Non-orientable Surfaces: Twisting by Parity Symmetry</a>. Topological phases on the Möbius strip, real projective plane, and Klein bottle.</li>
+<li>Joel J. Wallman and Joseph Emerson (2015; published 2016). <a href="https://arxiv.org/abs/1512.01098">Noise tailoring for scalable quantum computation via randomized compiling</a>. Converts coherent errors into stochastic Pauli noise.</li>
+<li>Kaavya Sahay and Benjamin J. Brown (2021). <a href="https://arxiv.org/abs/2108.11395">A decoder for the triangular color code by matching on a Möbius strip</a>. Decoder for the triangular color code in which syndrome errors are matched on a surface with Möbius topology; the code itself is planar.</li>
+<li>Jiawei Wang et al. (2022). <a href="https://arxiv.org/abs/2206.04485">Experimental Observation of Berry Phases in Optical Moebius-strip Microcavities</a>. Experimental measurement of Berry phases in optical Möbius microcavities.</li>
+<li>Christophe Vuillot, Alessandro Ciani, and Barbara M. Terhal (2023). <a href="https://arxiv.org/abs/2303.13723">Homological Quantum Rotor Codes: Logical Qubits from Torsion</a>. Rotor codes in which the real projective plane or a Möbius strip encodes one qubit.</li>
+<li>Ryohei Kobayashi and Guanyu Zhu (2023; published 2024). <a href="https://arxiv.org/abs/2310.06917">Cross-cap defects and fault-tolerant logical gates in the surface code and the honeycomb Floquet code</a>. Non-orientable surfaces yield a fault-tolerant logical Hadamard gate in the toric code.</li>
+<li>Lorenzo Valentini, Diego Forlivesi, and Marco Chiani (2025). <a href="https://arxiv.org/abs/2502.19089">Cylindrical and Möbius Quantum Codes for Asymmetric Pauli Errors</a>. CSS codes on a cylinder and Möbius strip for asymmetric Pauli errors.</li>
+<li>Simon Burton and Hussain Anwar (2026). <a href="https://arxiv.org/abs/2605.06251">Meromorphic Quantum Computing</a>. The Riemann sphere, Klein's octahedral function, and fixed points for coherent magic state distillation.</li>
+<li>José Luis Mac Loughlin and Norma G. Sanchez (2026). <a href="https://doi.org/10.3390/universe12110343">Möbius Quantum Computation: A New Topological Framework for Quantum Information Processing</a>. Theoretical proposal for Möbius boundary conditions and cancellation of coherent errors under specific conditions.</li>
+</ol>
+<p class="src">No publication was found that directly connects the Möbius strip to twistor-based quantum error correction or to magic state distillation. That does not mean no such publication can exist.</p>
+
+</body>
+</html>
